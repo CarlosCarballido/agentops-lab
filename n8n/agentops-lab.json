@@ -1,0 +1,70 @@
+{
+  "id": "AgentOpsLabReg01",
+  "name": "AgentOps Lab · Lume · Register approved ticket",
+  "active": false,
+  "nodes": [
+    {
+      "id": "0863346e-474d-47ad-b8b5-23d65890fe26",
+      "name": "Approved version",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "1964bf34-bdac-49ab-85d5-a54815fcff22",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "agentops-lab-v1",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      }
+    },
+    {
+      "id": "ee3a1c9a-907b-41ed-b002-c5162e666c4a",
+      "name": "Register in Lume",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/internal/register",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { id: $json.body.id, version: $json.body.version, proof: $json.body.proof, execution: String($execution.id) } }}",
+        "options": {
+          "timeout": 8000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Approved version": {
+      "main": [
+        [
+          {
+            "node": "Register in Lume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {},
+  "tags": []
+}

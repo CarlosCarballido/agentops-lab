@@ -1,0 +1,231 @@
+{
+  "browser": "159.0.8154.6",
+  "errors": [],
+  "run": {
+    "id": "ca3595db2367481fa903e50b334613a0",
+    "q": "Me han robado el portátil de trabajo. ¿Qué tengo que hacer?",
+    "lang": "es",
+    "version": 3,
+    "state": "registered",
+    "events": [
+      {
+        "event": "retrieval",
+        "time": "2026-12-12T22:04:56.446+00:00",
+        "version": 0,
+        "retrieved": [
+          "SEC-01-2a",
+          "EQ-02-1a",
+          "EQ-02-3a",
+          "EQ-02-2a"
+        ],
+        "citations": [
+          "SEC-01-2a"
+        ]
+      },
+      {
+        "event": "triage",
+        "time": "2026-12-12T22:04:56.624+00:00",
+        "version": 1,
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      {
+        "event": "triage",
+        "time": "2026-12-12T22:04:56.775+00:00",
+        "version": 2,
+        "missing": [],
+        "priority": "P2",
+        "team": "security",
+        "rule": "SEC-02"
+      },
+      {
+        "event": "triage",
+        "time": "2026-12-12T22:04:56.940+00:00",
+        "version": 3,
+        "missing": [],
+        "priority": "P2",
+        "team": "security",
+        "rule": "SEC-02"
+      },
+      {
+        "event": "confirmed",
+        "time": "2026-12-12T22:04:57.007+00:00",
+        "version": 3,
+        "rule": "SEC-02"
+      },
+      {
+        "event": "registered",
+        "time": "2026-12-12T22:04:57.012+00:00",
+        "version": 3,
+        "execution": "local-d9ea9594",
+        "ticket": "AL-3205AD1792"
+      },
+      {
+        "event": "ack",
+        "time": "2026-12-12T22:04:57.015+00:00",
+        "version": 3,
+        "ticket": "AL-3205AD1792"
+      }
+    ],
+    "fields": {
+      "theft": true,
+      "asset": "LM-204",
+      "place": "Estación de Santiago",
+      "category": "security",
+      "scope": "",
+      "effect": "",
+      "summary": "Robo o pérdida de portátil"
+    },
+    "corpus": "761cea642dd6fbc66f161d3db3041a604cdd8f44ff6218d2824216e761275cd1",
+    "model": "qwen3:14b",
+    "answer": "Si te han robado el portátil de trabajo, debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto. Para registrar el aviso, indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+    "facts": {
+      "topics": [
+        "theft"
+      ],
+      "category": "security",
+      "scope": "individual",
+      "effect": "blocked",
+      "summary": "El portátil de trabajo ha sido robado."
+    },
+    "retrieved": [
+      "SEC-01-2a",
+      "EQ-02-1a",
+      "EQ-02-3a",
+      "EQ-02-2a"
+    ],
+    "citations": [
+      "SEC-01-2a"
+    ],
+    "sources": [
+      {
+        "id": "SEC-01-2a",
+        "version": "3.1",
+        "from": "2026-01-15",
+        "until": null,
+        "title": [
+          "Seguridad de equipos",
+          "Device security"
+        ],
+        "doc": "SEC-01",
+        "page": 2,
+        "tags": [
+          "theft"
+        ],
+        "es": "Si te roban o pierdes el portátil de trabajo, avisa de inmediato a Seguridad por el canal urgente y solicita el bloqueo remoto. Para registrar el aviso indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+        "en": "If your work laptop is stolen or lost, notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords."
+      }
+    ],
+    "abstain": false,
+    "mode": "hybrid",
+    "conflict": false,
+    "recorded": true,
+    "decision": {
+      "missing": [],
+      "priority": "P2",
+      "team": "security",
+      "rule": "SEC-02"
+    },
+    "ticket": "AL-3205AD1792",
+    "workflow": "local"
+  },
+  "repeated": "AL-3205AD1792",
+  "cancelled": {
+    "id": "318e09aedea54e7d90be05e5453dd405",
+    "q": "My laptop was stolen. How do I report it?",
+    "lang": "en",
+    "version": 1,
+    "state": "cancelled",
+    "events": [
+      {
+        "event": "retrieval",
+        "time": "2026-12-12T22:04:57.440+00:00",
+        "version": 0,
+        "retrieved": [
+          "SEC-01-2a",
+          "EQ-02-1a",
+          "EQ-02-2a",
+          "IT-03-3a"
+        ],
+        "citations": [
+          "SEC-01-2a"
+        ]
+      },
+      {
+        "event": "triage",
+        "time": "2026-12-12T22:04:57.505+00:00",
+        "version": 1,
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      {
+        "event": "cancelled",
+        "time": "2026-12-12T22:04:57.572+00:00",
+        "version": 1
+      }
+    ],
+    "fields": {
+      "theft": true,
+      "asset": "",
+      "place": "",
+      "category": "security",
+      "scope": "",
+      "effect": "",
+      "summary": "Stolen or lost laptop"
+    },
+    "corpus": "761cea642dd6fbc66f161d3db3041a604cdd8f44ff6218d2824216e761275cd1",
+    "model": "qwen3:14b",
+    "answer": "If your work laptop is stolen, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+    "facts": {
+      "topics": [
+        "theft"
+      ],
+      "category": "security",
+      "scope": "individual",
+      "effect": "blocked",
+      "summary": "My laptop was stolen."
+    },
+    "retrieved": [
+      "SEC-01-2a",
+      "EQ-02-1a",
+      "EQ-02-2a",
+      "IT-03-3a"
+    ],
+    "citations": [
+      "SEC-01-2a"
+    ],
+    "sources": [
+      {
+        "id": "SEC-01-2a",
+        "version": "3.1",
+        "from": "2026-01-15",
+        "until": null,
+        "title": [
+          "Seguridad de equipos",
+          "Device security"
+        ],
+        "doc": "SEC-01",
+        "page": 2,
+        "tags": [
+          "theft"
+        ],
+        "es": "Si te roban o pierdes el portátil de trabajo, avisa de inmediato a Seguridad por el canal urgente y solicita el bloqueo remoto. Para registrar el aviso indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+        "en": "If your work laptop is stolen or lost, notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords."
+      }
+    ],
+    "abstain": false,
+    "mode": "hybrid",
+    "conflict": false,
+    "recorded": true,
+    "decision": {
+      "missing": [
+        "asset",
+        "place"
+      ]
+    }
+  }
+}

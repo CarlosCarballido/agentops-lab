@@ -1,0 +1,11 @@
+{
+  "name": "agentops-lab",
+  "private": true,
+  "scripts": {
+    "demo": "node demo.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "@modelcontextprotocol/sdk": "^1.20.0"
+  }
+}

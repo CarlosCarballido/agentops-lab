@@ -1,0 +1,50 @@
+name: agentops-lab
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - index:/qdrant/storage
+    networks: [private]
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.4.4
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - |
+        if [ ! -f /home/node/.n8n/lume-ready ]; then
+          n8n import:workflow --input=/opt/lume.json
+          n8n publish:workflow --id=AgentOpsLabReg01
+          touch /home/node/.n8n/lume-ready
+        fi
+        exec n8n start
+    environment:
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_TEMPLATES_ENABLED: "false"
+      EXECUTIONS_DATA_SAVE_ON_ERROR: none
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS: "false"
+    volumes:
+      - automation:/home/node/.n8n
+      - ./n8n/agentops-lab.json:/opt/lume.json:ro
+    networks: [private]
+  api:
+    build: .
+    ports: ["127.0.0.1:18765:8000"]
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      QDRANT_URL: http://qdrant:6333
+      WORKFLOW_URL: http://n8n:5678/webhook/agentops-lab-v1
+      LAB_DB: /state/lab.sqlite
+    volumes:
+      - ./.local/stack:/state
+      - ./evidence:/app/evidence
+    depends_on: [qdrant, n8n]
+    networks: [private, default]
+networks:
+  private:
+    internal: true
+volumes:
+  automation:
+  index:

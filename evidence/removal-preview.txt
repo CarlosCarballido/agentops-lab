@@ -1,0 +1,12 @@
+AgentOps Lab | VISTA PREVIA
+Det├®n antes el servidor local con Ctrl+C. La ruta local se omite.
+Servicios del proyecto: api, qdrant, n8n. Redes: agentops-lab_default, agentops-lab_private
+Vol├║menes agentops-lab_index, agentops-lab_automation: ELIMINAR
+Comando: docker compose -p agentops-lab -f compose.yaml down --volumes
+container sin acceso
+volume sin acceso
+network sin acceso
+ELIMINAR .local\lab.sqlite
+ELIMINAR .local\evaluation.sqlite
+Se conservan c├│digo, corpus, evidencias, modelos, im├ígenes y cualquier n8n ajeno.
+Vista previa sin cambios. A├▒ade --apply para ejecutar.

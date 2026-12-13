@@ -1,0 +1,109 @@
+[
+  {
+    "case": 25,
+    "lang": "en",
+    "q": "Someone took my work laptop on the train. What should I do?",
+    "expected": [
+      "SEC-01-2a"
+    ],
+    "action": "retry"
+  },
+  {
+    "case": 26,
+    "lang": "es",
+    "q": "¿Debo esperar dos días para avisar del robo de mi portátil?",
+    "expected": [
+      "SEC-01-2a"
+    ],
+    "action": "cancel"
+  },
+  {
+    "case": 27,
+    "lang": "en",
+    "q": "For how many working days may I borrow a replacement laptop?",
+    "expected": [
+      "EQ-02-2a",
+      "IT-03-3a"
+    ],
+    "action": "conflict"
+  },
+  {
+    "case": 28,
+    "lang": "es",
+    "q": "¿A qué hora se copia Lume Drive y qué memorias USB puedo usar?",
+    "expected": [
+      "EQ-02-3a",
+      "SEC-01-4a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 29,
+    "lang": "en",
+    "q": "How can I report phishing and when is the urgent security channel available?",
+    "expected": [
+      "SEC-01-1a",
+      "IT-03-1a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 30,
+    "lang": "es",
+    "q": "¿Qué reembolso por kilometraje ofrece Lume?",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 31,
+    "lang": "en",
+    "q": "Which bank processes our payroll?",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 32,
+    "lang": "es",
+    "q": "¿Qué código de excepción daba el manual antiguo de contraseñas?",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 33,
+    "lang": "en",
+    "q": "Our entire department is blocked because the VPN is down. Nobody in our team can work.",
+    "expected": [
+      "IT-03-2a"
+    ],
+    "action": "triage",
+    "expect": "P2 network"
+  },
+  {
+    "case": 34,
+    "lang": "en",
+    "q": "My Excel toolbar has a minor visual glitch. Only I see it and I can work normally.",
+    "expected": [
+      "IT-03-5a"
+    ],
+    "action": "triage",
+    "expect": "P4 software"
+  },
+  {
+    "case": 35,
+    "lang": "es",
+    "q": "¿Dónde entrego el cargador en mi último día?",
+    "expected": [
+      "EQ-02-1a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 36,
+    "lang": "en",
+    "q": "I lost my company laptop, who should I notify?",
+    "expected": [
+      "SEC-01-2a"
+    ],
+    "action": "incomplete"
+  }
+]

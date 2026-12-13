@@ -1,0 +1,38 @@
+test_ack_of_another_version (test_audit_stack.AuditTest.test_ack_of_another_version) ... ok
+test_changed_approved_fields (test_audit_stack.AuditTest.test_changed_approved_fields) ... ok
+test_repeat_cannot_create_a_second_row (test_audit_stack.AuditTest.test_repeat_cannot_create_a_second_row) ... ok
+test_stale_browser_evidence (test_audit_stack.AuditTest.test_stale_browser_evidence) ... ok
+test_all_recordings_without_inference (test_lab.TestLab.test_all_recordings_without_inference) ... ok
+test_archived_and_reingestion (test_lab.TestLab.test_archived_and_reingestion) ... ok
+test_bad_ack_does_not_override_persisted_consent (test_lab.TestLab.test_bad_ack_does_not_override_persisted_consent) ... ok
+test_concurrent_confirmation_and_callback (test_lab.TestLab.test_concurrent_confirmation_and_callback) ... ok
+test_exact_consent (test_lab.TestLab.test_exact_consent) ... ok
+test_fake_qdrant_rest (test_lab.TestLab.test_fake_qdrant_rest) ... ok
+test_group_blocked_in_spanish (test_lab.TestLab.test_group_blocked_in_spanish) ... ok
+test_http_workflow_double (test_lab.TestLab.test_http_workflow_double) ... ok
+test_impact_requires_evidence (test_lab.TestLab.test_impact_requires_evidence) ... ok
+test_incomplete_index (test_lab.TestLab.test_incomplete_index) ... ok
+test_invalid_citations (test_lab.TestLab.test_invalid_citations) ... ok
+test_invalid_embedding_batches (test_lab.TestLab.test_invalid_embedding_batches) ... ok
+test_matrix (test_lab.TestLab.test_matrix) ... ok
+test_missing_fields_and_cancel (test_lab.TestLab.test_missing_fields_and_cancel) ... ok
+test_ollama_down (test_lab.TestLab.test_ollama_down) ... ok
+test_read_only_and_repeated_key (test_lab.TestLab.test_read_only_and_repeated_key) ... ok
+test_replay_roundtrip (test_lab.TestLab.test_replay_roundtrip) ... ok
+test_scoring_on_recorded_outputs (test_lab.TestLab.test_scoring_on_recorded_outputs) ... ok
+test_secret_and_rule_override (test_lab.TestLab.test_secret_and_rule_override) ... ok
+test_timeout_and_retry (test_lab.TestLab.test_timeout_and_retry) ... ok
+test_topic_coverage_keeps_rank_and_multiple_subjects (test_lab.TestLab.test_topic_coverage_keeps_rank_and_multiple_subjects) ... ok
+test_workflow_export (test_lab.TestLab.test_workflow_export) ... ok
+test_wrong_schema (test_lab.TestLab.test_wrong_schema) ... ok
+test_another_compose_project_is_preserved (test_stack.StackLauncher.test_another_compose_project_is_preserved) ... ok
+test_check_does_not_start_services (test_stack.StackLauncher.test_check_does_not_start_services) ... ok
+test_failed_evaluation_runs_browser_and_reports_failure (test_stack.StackLauncher.test_failed_evaluation_runs_browser_and_reports_failure) ... ok
+test_full_sequence (test_stack.StackLauncher.test_full_sequence) ... ok
+test_no_embedding_stops_setup (test_stack.StackLauncher.test_no_embedding_stops_setup) ... ok
+test_only_missing_model_is_pulled (test_stack.StackLauncher.test_only_missing_model_is_pulled) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 5.870s
+
+OK

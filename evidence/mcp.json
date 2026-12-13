@@ -1,0 +1,22 @@
+{
+  "client": "Playwright bundled MCP client",
+  "tools": [
+    "search_documents",
+    "get_source_excerpt",
+    "get_ticket_status"
+  ],
+  "sources": [
+    "SEC-01-2a",
+    "SEC-01-1a",
+    "SEC-01-3a",
+    "SEC-01-4a"
+  ],
+  "excerpt": "SEC-01-2a",
+  "status": {
+    "ticket": "AL-68F5418BA4",
+    "state": "registered",
+    "priority": "P2",
+    "team": "security"
+  },
+  "writeRejected": true
+}

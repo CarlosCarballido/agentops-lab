@@ -1,0 +1,6 @@
+*
+!*.py
+!web/
+!cases/
+!corpus/
+!requirements.txt

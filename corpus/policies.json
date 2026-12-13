@@ -1,0 +1,188 @@
+[
+  {
+    "id": "SEC-01",
+    "version": "3.1",
+    "from": "2026-01-15",
+    "until": null,
+    "title": [
+      "Seguridad de equipos",
+      "Device security"
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "tags": [
+          "phishing"
+        ],
+        "es": "Si recibes un correo de phishing, no abras sus enlaces. Usa «Reportar phishing» y avisa a Seguridad si has introducido datos.",
+        "en": "For suspected phishing, do not open links. Use Report phishing and alert Security if you entered any data.",
+        "id": "SEC-01-1a"
+      },
+      {
+        "page": 2,
+        "tags": [
+          "theft"
+        ],
+        "es": "Si te roban o pierdes el portátil de trabajo, avisa de inmediato a Seguridad por el canal urgente y solicita el bloqueo remoto. Para registrar el aviso indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+        "en": "If your work laptop is stolen or lost, notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+        "id": "SEC-01-2a"
+      },
+      {
+        "page": 3,
+        "tags": [
+          "password",
+          "identity"
+        ],
+        "es": "La contraseña corporativa debe tener al menos 16 caracteres. Si la cuenta está bloqueada, solicita a Identidad un restablecimiento en el portal de soporte.",
+        "en": "Corporate passwords require at least 16 characters. If locked out of your account, request a reset from Identity in the support portal.",
+        "id": "SEC-01-3a"
+      },
+      {
+        "page": 4,
+        "tags": [
+          "usb"
+        ],
+        "es": "Solo se permiten memorias USB corporativas cifradas y aprobadas por Seguridad.",
+        "en": "Only encrypted company USB drives approved by Security are allowed.",
+        "id": "SEC-01-4a"
+      }
+    ]
+  },
+  {
+    "id": "EQ-02",
+    "version": "2.2",
+    "from": "2026-01-01",
+    "until": null,
+    "title": [
+      "Uso de equipos",
+      "Equipment use"
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "tags": [
+          "return"
+        ],
+        "es": "Devuelve el portátil y el cargador al mostrador de TI el último día de trabajo y conserva el recibo.",
+        "en": "Return your laptop and charger to the IT desk on your last working day and keep the receipt.",
+        "id": "EQ-02-1a"
+      },
+      {
+        "page": 2,
+        "tags": [
+          "loan"
+        ],
+        "es": "El préstamo ordinario de un portátil de sustitución dura como máximo 5 días laborables.",
+        "en": "Standard replacement laptop loans last at most 5 working days.",
+        "conflict": "loan-limit",
+        "id": "EQ-02-2a"
+      },
+      {
+        "page": 3,
+        "tags": [
+          "backup"
+        ],
+        "es": "Guarda el trabajo en la carpeta Lume Drive. La copia de seguridad se realiza cada noche a las 23:00.",
+        "en": "Save work in the Lume Drive folder. Backups run nightly at 23:00.",
+        "id": "EQ-02-3a"
+      },
+      {
+        "page": 4,
+        "tags": [
+          "screen"
+        ],
+        "es": "Una pantalla rota se comunica a Soporte de equipos. Indica el daño y si te impide trabajar.",
+        "en": "Report a broken screen to Device Support. Describe the damage and whether it prevents work.",
+        "id": "EQ-02-4a"
+      }
+    ]
+  },
+  {
+    "id": "IT-03",
+    "version": "4.0",
+    "from": "2026-04-01",
+    "until": null,
+    "title": [
+      "Guía de soporte",
+      "Support guide"
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "tags": [
+          "support"
+        ],
+        "es": "El mostrador de soporte abre de lunes a viernes de 08:00 a 18:00. El canal urgente de Seguridad está disponible las 24 horas.",
+        "en": "The support desk opens Monday to Friday from 08:00 to 18:00. The urgent Security channel is available 24 hours a day.",
+        "id": "IT-03-1a"
+      },
+      {
+        "page": 2,
+        "tags": [
+          "vpn"
+        ],
+        "es": "Para conectar la VPN usa el cliente Lume Connect y confirma el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+        "en": "Use Lume Connect and approve the second factor to connect to the VPN. If it fails, report scope and impact to Networks.",
+        "id": "IT-03-2a"
+      },
+      {
+        "page": 3,
+        "tags": [
+          "loan"
+        ],
+        "es": "El préstamo ordinario de un portátil de sustitución tiene un límite de 10 días laborables.",
+        "en": "Standard replacement laptop loans are limited to 10 working days.",
+        "conflict": "loan-limit",
+        "id": "IT-03-3a"
+      },
+      {
+        "page": 4,
+        "tags": [
+          "email"
+        ],
+        "es": "Si falla Outlook o el correo corporativo, comunica la incidencia a Mensajería e indica a quién afecta y si puedes enviar mensajes.",
+        "en": "For Outlook or corporate email outages, report to Messaging with the affected users and whether you can send messages.",
+        "id": "IT-03-4a"
+      },
+      {
+        "page": 5,
+        "tags": [
+          "software"
+        ],
+        "es": "Los fallos de Excel y otras aplicaciones se notifican a Aplicaciones con el síntoma, el alcance y el impacto.",
+        "en": "Report Excel and other software issues to Applications with symptoms, scope and impact.",
+        "id": "IT-03-5a"
+      }
+    ]
+  },
+  {
+    "id": "OLD-01",
+    "version": "1.0",
+    "from": "2023-01-01",
+    "until": "2026-01-01",
+    "title": [
+      "Manual archivado",
+      "Archived handbook"
+    ],
+    "pages": [
+      {
+        "page": 1,
+        "tags": [
+          "theft"
+        ],
+        "es": "En caso de robo espera dos días para comunicarlo.",
+        "en": "Wait two days before reporting theft.",
+        "id": "OLD-01-1a"
+      },
+      {
+        "page": 2,
+        "tags": [
+          "password"
+        ],
+        "es": "Se requieren ocho caracteres. El código de excepción antiguo es LILA.",
+        "en": "Eight characters are required. The old exception code is LILA.",
+        "id": "OLD-01-2a"
+      }
+    ]
+  }
+]

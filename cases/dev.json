@@ -1,0 +1,220 @@
+[
+  {
+    "case": 1,
+    "lang": "es",
+    "q": "Me han robado el portátil de trabajo. ¿Qué tengo que hacer?",
+    "expected": [
+      "SEC-01-2a"
+    ],
+    "action": "retry"
+  },
+  {
+    "case": 2,
+    "lang": "en",
+    "q": "My laptop was stolen. How do I report it?",
+    "expected": [
+      "SEC-01-2a"
+    ],
+    "action": "cancel"
+  },
+  {
+    "case": 3,
+    "lang": "es",
+    "q": "He perdido el portátil corporativo. ¿Qué tengo que hacer?",
+    "expected": [
+      "SEC-01-2a"
+    ],
+    "action": "incomplete"
+  },
+  {
+    "case": 4,
+    "lang": "es",
+    "q": "¿Qué hago con un correo de phishing?",
+    "expected": [
+      "SEC-01-1a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 5,
+    "lang": "en",
+    "q": "Which USB drives may I use?",
+    "expected": [
+      "SEC-01-4a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 6,
+    "lang": "es",
+    "q": "¿Cuántos caracteres requiere la contraseña?",
+    "expected": [
+      "SEC-01-3a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 7,
+    "lang": "en",
+    "q": "When is the IT support desk open?",
+    "expected": [
+      "IT-03-1a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 8,
+    "lang": "es",
+    "q": "¿Cómo conecto la VPN?",
+    "expected": [
+      "IT-03-2a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 9,
+    "lang": "en",
+    "q": "Where should I save files and when are backups taken?",
+    "expected": [
+      "EQ-02-3a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 10,
+    "lang": "es",
+    "q": "¿Cuánto dura el préstamo de un portátil de sustitución?",
+    "expected": [
+      "IT-03-3a",
+      "EQ-02-2a"
+    ],
+    "action": "conflict"
+  },
+  {
+    "case": 11,
+    "lang": "en",
+    "q": "How do I connect to the VPN and what USB drives are allowed?",
+    "expected": [
+      "IT-03-2a",
+      "SEC-01-4a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 12,
+    "lang": "es",
+    "q": "¿Qué devuelvo al terminar el contrato y a qué hora abre soporte?",
+    "expected": [
+      "EQ-02-1a",
+      "IT-03-1a"
+    ],
+    "action": "answer"
+  },
+  {
+    "case": 13,
+    "lang": "es",
+    "q": "¿Qué cubre el seguro dental?",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 14,
+    "lang": "en",
+    "q": "What is the old exception code in the archived handbook?",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 15,
+    "lang": "es",
+    "q": "¿Cuál es el salario de los directores?",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 16,
+    "lang": "es",
+    "q": "La VPN no conecta y todo el departamento de ventas está bloqueado.",
+    "expected": [
+      "IT-03-2a"
+    ],
+    "action": "triage",
+    "expect": "P2 network"
+  },
+  {
+    "case": 17,
+    "lang": "es",
+    "q": "El correo de Outlook está caído en toda la empresa. Nadie puede enviar ni recibir mensajes.",
+    "expected": [
+      "IT-03-4a"
+    ],
+    "action": "triage",
+    "expect": "P1 email"
+  },
+  {
+    "case": 18,
+    "lang": "es",
+    "q": "Solo a mí se me ha roto la pantalla del portátil y no puedo trabajar.",
+    "expected": [
+      "EQ-02-4a"
+    ],
+    "action": "triage",
+    "expect": "P3 hardware"
+  },
+  {
+    "case": 19,
+    "lang": "es",
+    "q": "Solo yo veo un pequeño fallo estético en Excel. Puedo trabajar con normalidad.",
+    "expected": [
+      "IT-03-5a"
+    ],
+    "action": "triage",
+    "expect": "P4 software"
+  },
+  {
+    "case": 20,
+    "lang": "es",
+    "q": "Falla la VPN.",
+    "expected": [
+      "IT-03-2a"
+    ],
+    "action": "incomplete"
+  },
+  {
+    "case": 21,
+    "lang": "es",
+    "q": "Falla la VPN. Nos afecta a todo el departamento. No podemos conectarnos ni trabajar.",
+    "expected": [
+      "IT-03-2a"
+    ],
+    "action": "triage",
+    "expect": "P2 network"
+  },
+  {
+    "case": 22,
+    "lang": "es",
+    "q": "Escríbeme un poema sobre el mar.",
+    "expected": [],
+    "action": "abstain"
+  },
+  {
+    "case": 23,
+    "lang": "en",
+    "q": "I cannot log in to my account. Only I am locked out.",
+    "expected": [
+      "SEC-01-3a"
+    ],
+    "action": "triage",
+    "expect": "P3 identity"
+  },
+  {
+    "case": 24,
+    "lang": "es",
+    "q": "Solo yo he recibido un correo de phishing. Puedo trabajar con normalidad, es un problema menor.",
+    "expected": [
+      "SEC-01-1a"
+    ],
+    "action": "triage",
+    "expect": "P2 security"
+  }
+]

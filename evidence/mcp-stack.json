@@ -1,0 +1,22 @@
+{
+  "client": "MCP SDK",
+  "tools": [
+    "search_documents",
+    "get_source_excerpt",
+    "get_ticket_status"
+  ],
+  "sources": [
+    "SEC-01-2a",
+    "IT-03-3a",
+    "EQ-02-4a",
+    "EQ-02-2a"
+  ],
+  "excerpt": "SEC-01-2a",
+  "status": {
+    "ticket": "AL-B0C15D4BC3",
+    "state": "registered",
+    "priority": "P2",
+    "team": "security"
+  },
+  "writeRejected": true
+}

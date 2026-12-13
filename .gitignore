@@ -1,0 +1,13 @@
+.venv/
+.uv/
+.env*
+.*.log
+.probe.py
+.local/
+__pycache__/
+node_modules/
+*.sqlite*
+*.zip
+*.log
+*.tmp
+evidence/*.partial.json

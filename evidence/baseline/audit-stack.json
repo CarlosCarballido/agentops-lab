@@ -1,0 +1,14 @@
+{
+  "runs": 76,
+  "questions": 72,
+  "tickets": 6,
+  "cancelled": 6,
+  "failures": [
+    [
+      33,
+      "semantic"
+    ]
+  ],
+  "browser": "159.0.4402.55",
+  "mcp_ticket": "AL-45EAE55E28"
+}

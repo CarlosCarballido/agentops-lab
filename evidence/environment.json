@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-12",
+  "os": "Windows 11",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti 16 GB",
+  "python": "3.12.13",
+  "ollama": "0.40.22",
+  "node": "22.23.4",
+  "playwright": "1.62.1",
+  "chromium": "159.0.8154.6",
+  "compose": "5.3.1",
+  "dockerClient": "29.6.2",
+  "checks": [
+    {
+      "command": "docker compose config --quiet",
+      "result": "passed"
+    },
+    {
+      "command": "docker ps -a",
+      "result": "permission denied while trying to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine"
+    },
+    {
+      "command": "uv pip install fastapi uvicorn httpx qdrant-client mcp playwright",
+      "result": "PyPI DNS unavailable, getaddrinfo 11001. FastAPI and uvicorn were not installed locally."
+    },
+    {
+      "command": "POST /api/embed, model qwen3:14b",
+      "result": "HTTP 501. No dedicated embedding model available locally."
+    },
+    {
+      "command": "python3.12 local_model.py browser.py --mcp",
+      "result": "passed using installed Playwright, Chromium and bundled MCP client",
+      "mode": "Python HTTP preview, local Ollama, in-memory topic cosine plus lexical weighting, SQLite, local registration adapter"
+    },
+    {
+      "command": "docker compose exec -T api python stack_check.py",
+      "result": "not run, requires Docker engine. No real n8n or Qdrant execution claimed."
+    },
+    {
+      "command": "python3.12 stack.py --prepare --evaluate --browser",
+      "result": "Compose configuration passed. Access denied at the dockerDesktopLinuxEngine named pipe before starting containers."
+    },
+    {
+      "command": "ollama pull embeddinggemma:latest",
+      "result": "A temporary loopback Ollama server started, but registry.ollama.ai DNS lookup failed. No model was installed."
+    },
+    {
+      "command": "python3.12 -m unittest -v",
+      "result": "28 tests passed. Six launcher tests use doubles, not live Docker services."
+    }
+  ],
+  "windowsValidation": {
+    "date": "2026-12-13",
+    "command": "Validar.cmd",
+    "services": ["FastAPI", "Qdrant", "n8n", "SQLite", "Ollama"],
+    "models": ["qwen3:14b", "embeddinggemma:latest"],
+    "baseline": "71/72, case 33 missed the VPN passage in semantic mode. Browser and MCP passed.",
+    "unitTests": "33/33",
+    "final": "72/72 with topic coverage. Browser and MCP passed. SQLite audit verified 76 distinct runs.",
+    "browserVersion": "159.0.4402.55",
+    "evaluationStarted": "2026-12-13T11:06:06.304025+00:00"
+  },
+  "notificationsSent": 0,
+  "publicDeployments": 0
+}

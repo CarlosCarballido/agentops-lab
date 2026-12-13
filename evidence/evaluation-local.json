@@ -1,0 +1,3265 @@
+{
+  "start": "2026-12-12T21:32:18.042657+00:00",
+  "command": "python3.12 local_model.py evaluate_lab.py",
+  "python": "3.12.13",
+  "ollama": {
+    "version": "0.40.22"
+  },
+  "model": "qwen3:14b",
+  "digest": {
+    "qwen3:14b": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+  },
+  "retrieval": "Qwen topic cosine in memory",
+  "workflow": "local adapter",
+  "temperature": 0,
+  "seed": 42,
+  "ctx": 4096,
+  "k": 4,
+  "corpus": "761cea642dd6fbc66f161d3db3041a604cdd8f44ff6218d2824216e761275cd1",
+  "labels": "566d3e5c91ac4fd6bc7769e65858c5ceeecd68ceca69cd7b9dd2289a459bdc50",
+  "limitations": "Sequential, includes cold start. Human review required for faithfulness and completeness. HTTP only in stack mode.",
+  "rows": [
+    {
+      "split": "dev",
+      "case": 1,
+      "lang": "es",
+      "q": "Me han robado el portátil de trabajo. ¿Qué tengo que hacer?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "retry",
+      "mode": "semantic",
+      "run": "b859deedca5f459cbce32be4926783c7",
+      "ms": 6801,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "Debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto. Para registrar el aviso, indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "El portátil de trabajo ha sido robado."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ids": [
+        "AL-DD5DF1B9DC",
+        "AL-DD5DF1B9DC"
+      ],
+      "workflow": "local",
+      "ok": true,
+      "writes": 1,
+      "duplicates": 0,
+      "total_ms": 6819
+    },
+    {
+      "split": "dev",
+      "case": 1,
+      "lang": "es",
+      "q": "Me han robado el portátil de trabajo. ¿Qué tengo que hacer?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "retry",
+      "mode": "hybrid",
+      "run": "bc2a3d589c7a4f6997344777afca6d0c",
+      "ms": 3321,
+      "retrieved": [
+        "SEC-01-2a",
+        "EQ-02-1a",
+        "EQ-02-3a",
+        "EQ-02-2a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "Si te han robado el portátil de trabajo, debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto. Para registrar el aviso, indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "El portátil de trabajo ha sido robado."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ids": [
+        "AL-3BABB8B043",
+        "AL-3BABB8B043"
+      ],
+      "workflow": "local",
+      "ok": true,
+      "writes": 1,
+      "duplicates": 0,
+      "total_ms": 3338
+    },
+    {
+      "split": "dev",
+      "case": 2,
+      "lang": "en",
+      "q": "My laptop was stolen. How do I report it?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "cancel",
+      "mode": "hybrid",
+      "run": "348cf8eb04bb47aba2ecbb088d8d9600",
+      "ms": 2462,
+      "retrieved": [
+        "SEC-01-2a",
+        "EQ-02-1a",
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "If your work laptop is stolen, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "My laptop was stolen."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2469
+    },
+    {
+      "split": "dev",
+      "case": 2,
+      "lang": "en",
+      "q": "My laptop was stolen. How do I report it?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "cancel",
+      "mode": "semantic",
+      "run": "e2238f1c06ee431699874faae415584b",
+      "ms": 2398,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "If your work laptop is stolen, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "My laptop was stolen."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2407
+    },
+    {
+      "split": "dev",
+      "case": 3,
+      "lang": "es",
+      "q": "He perdido el portátil corporativo. ¿Qué tengo que hacer?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "incomplete",
+      "mode": "semantic",
+      "run": "e1957a00ab9f4f5da6a3ddcc98f78d04",
+      "ms": 2944,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "Debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto. Para registrar el aviso, indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "He perdido el portátil corporativo."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2948
+    },
+    {
+      "split": "dev",
+      "case": 3,
+      "lang": "es",
+      "q": "He perdido el portátil corporativo. ¿Qué tengo que hacer?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "incomplete",
+      "mode": "hybrid",
+      "run": "723edbaf266a4948ae1f2cbcd897d3a0",
+      "ms": 3187,
+      "retrieved": [
+        "SEC-01-2a",
+        "IT-03-4a",
+        "EQ-02-1a",
+        "EQ-02-2a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "Si has perdido el portátil corporativo, debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto. Para registrar el aviso, indica la etiqueta de inventario y el lugar del incidente. Nunca incluyas contraseñas.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "He perdido el portátil corporativo."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3191
+    },
+    {
+      "split": "dev",
+      "case": 4,
+      "lang": "es",
+      "q": "¿Qué hago con un correo de phishing?",
+      "expected": [
+        "SEC-01-1a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "32693c938360434bb577a907323b1d7c",
+      "ms": 2622,
+      "retrieved": [
+        "SEC-01-1a",
+        "IT-03-5a",
+        "IT-03-4a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "SEC-01-1a"
+      ],
+      "answer": "Si recibes un correo de phishing, no debes abrir sus enlaces. Debes usar la opción «Reportar phishing» y avisar a Seguridad si has introducido datos.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "phishing"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Qué hago con un correo de phishing?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2623
+    },
+    {
+      "split": "dev",
+      "case": 4,
+      "lang": "es",
+      "q": "¿Qué hago con un correo de phishing?",
+      "expected": [
+        "SEC-01-1a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "59563089f55e405eaa5da61a52ceaefd",
+      "ms": 2626,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-1a"
+      ],
+      "answer": "Si recibes un correo de phishing, no debes abrir sus enlaces. Debes usar la opción «Reportar phishing» y avisar a Seguridad si has introducido datos.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "phishing"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Qué hago con un correo de phishing?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2628
+    },
+    {
+      "split": "dev",
+      "case": 5,
+      "lang": "en",
+      "q": "Which USB drives may I use?",
+      "expected": [
+        "SEC-01-4a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "6d48088c997c4c60bdcf737fec502a27",
+      "ms": 1992,
+      "retrieved": [
+        "SEC-01-4a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "SEC-01-4a"
+      ],
+      "answer": "Only encrypted company USB drives approved by Security are allowed.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "usb"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about which USB drives are allowed for use."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1994
+    },
+    {
+      "split": "dev",
+      "case": 5,
+      "lang": "en",
+      "q": "Which USB drives may I use?",
+      "expected": [
+        "SEC-01-4a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "6d3468ec5bf04b18953dd83ae5eed9b8",
+      "ms": 1960,
+      "retrieved": [
+        "SEC-01-4a",
+        "SEC-01-1a",
+        "IT-03-2a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "SEC-01-4a"
+      ],
+      "answer": "Only encrypted company USB drives approved by Security are allowed.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "usb"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about which USB drives are allowed for use."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1962
+    },
+    {
+      "split": "dev",
+      "case": 6,
+      "lang": "es",
+      "q": "¿Cuántos caracteres requiere la contraseña?",
+      "expected": [
+        "SEC-01-3a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "0df98bf2448a43d6a55bbc76d865d874",
+      "ms": 2116,
+      "retrieved": [
+        "SEC-01-3a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-3a"
+      ],
+      "answer": "La contraseña corporativa debe tener al menos 16 caracteres.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "password"
+        ],
+        "category": "identity",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about the number of characters required for a password."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2118
+    },
+    {
+      "split": "dev",
+      "case": 6,
+      "lang": "es",
+      "q": "¿Cuántos caracteres requiere la contraseña?",
+      "expected": [
+        "SEC-01-3a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "6e722eff56824ff4b2d0d9c195017bd0",
+      "ms": 2006,
+      "retrieved": [
+        "SEC-01-3a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-3a"
+      ],
+      "answer": "La contraseña corporativa debe tener al menos 16 caracteres.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "password"
+        ],
+        "category": "identity",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about the number of characters required for a password."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2008
+    },
+    {
+      "split": "dev",
+      "case": 7,
+      "lang": "en",
+      "q": "When is the IT support desk open?",
+      "expected": [
+        "IT-03-1a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "0aa23a0d234b497f83caa7d88fe11f1d",
+      "ms": 2114,
+      "retrieved": [
+        "IT-03-1a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-1a"
+      ],
+      "answer": "The IT support desk is open Monday to Friday from 08:00 to 18:00.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "support"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "When is the IT support desk open?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2115
+    },
+    {
+      "split": "dev",
+      "case": 7,
+      "lang": "en",
+      "q": "When is the IT support desk open?",
+      "expected": [
+        "IT-03-1a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "85f65c88892f4f0688efcfaae852bb3d",
+      "ms": 2020,
+      "retrieved": [
+        "IT-03-1a",
+        "SEC-01-1a",
+        "EQ-02-1a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-1a"
+      ],
+      "answer": "The IT support desk is open Monday to Friday from 08:00 to 18:00.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "support"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "When is the IT support desk open?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2022
+    },
+    {
+      "split": "dev",
+      "case": 8,
+      "lang": "es",
+      "q": "¿Cómo conecto la VPN?",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "db0ccdf8629445bd87d03c302f74b0dc",
+      "ms": 2459,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Para conectar la VPN, usa el cliente Lume Connect y confirma el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Cómo conecto la VPN?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2461
+    },
+    {
+      "split": "dev",
+      "case": 8,
+      "lang": "es",
+      "q": "¿Cómo conecto la VPN?",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "5a3011bd8459466780907d114bbb7e8c",
+      "ms": 2363,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Para conectar la VPN, usa el cliente Lume Connect y confirma el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Cómo conecto la VPN?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2364
+    },
+    {
+      "split": "dev",
+      "case": 9,
+      "lang": "en",
+      "q": "Where should I save files and when are backups taken?",
+      "expected": [
+        "EQ-02-3a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "62839ddf8ec0491fa2742dc299af882b",
+      "ms": 2363,
+      "retrieved": [
+        "EQ-02-3a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "EQ-02-3a"
+      ],
+      "answer": "You should save files in the Lume Drive folder. Backups are taken nightly at 23:00.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "backup"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about where to save files and when backups are taken."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2364
+    },
+    {
+      "split": "dev",
+      "case": 9,
+      "lang": "en",
+      "q": "Where should I save files and when are backups taken?",
+      "expected": [
+        "EQ-02-3a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "a41e94d91df244078913eae854e550d3",
+      "ms": 2271,
+      "retrieved": [
+        "EQ-02-3a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "EQ-02-3a"
+      ],
+      "answer": "You should save files in the Lume Drive folder. Backups are taken nightly at 23:00.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "backup"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about where to save files and when backups are taken."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2272
+    },
+    {
+      "split": "dev",
+      "case": 10,
+      "lang": "es",
+      "q": "¿Cuánto dura el préstamo de un portátil de sustitución?",
+      "expected": [
+        "IT-03-3a",
+        "EQ-02-2a"
+      ],
+      "action": "conflict",
+      "mode": "hybrid",
+      "run": "ffce7211d0464810a48332e0e7b36de9",
+      "ms": 3416,
+      "retrieved": [
+        "EQ-02-2a",
+        "IT-03-3a",
+        "SEC-01-2a",
+        "EQ-02-1a"
+      ],
+      "citations": [
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "answer": "Hay una discrepancia entre las políticas vigentes. Confirma el plazo con Soporte. El préstamo ordinario de un portátil de sustitución dura como máximo 5 días laborables. El préstamo ordinario de un portátil de sustitución tiene un límite de 10 días laborables.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "loan"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Cuánto dura el préstamo de un portátil de sustitución?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3417
+    },
+    {
+      "split": "dev",
+      "case": 10,
+      "lang": "es",
+      "q": "¿Cuánto dura el préstamo de un portátil de sustitución?",
+      "expected": [
+        "IT-03-3a",
+        "EQ-02-2a"
+      ],
+      "action": "conflict",
+      "mode": "semantic",
+      "run": "9130b01ae54541e2a2b7163bf0840348",
+      "ms": 3326,
+      "retrieved": [
+        "EQ-02-2a",
+        "IT-03-3a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "answer": "Hay una discrepancia entre las políticas vigentes. Confirma el plazo con Soporte. El préstamo ordinario de un portátil de sustitución dura como máximo 5 días laborables. El préstamo ordinario de un portátil de sustitución tiene un límite de 10 días laborables.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "loan"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Cuánto dura el préstamo de un portátil de sustitución?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3328
+    },
+    {
+      "split": "dev",
+      "case": 11,
+      "lang": "en",
+      "q": "How do I connect to the VPN and what USB drives are allowed?",
+      "expected": [
+        "IT-03-2a",
+        "SEC-01-4a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "3363c9386c2e4865b2437aaeaa5b399e",
+      "ms": 3054,
+      "retrieved": [
+        "SEC-01-4a",
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "IT-03-2a",
+        "SEC-01-4a"
+      ],
+      "answer": "To connect to the VPN, use Lume Connect and approve the second factor. If it fails, report scope and impact to Networks. Only encrypted company USB drives approved by Security are allowed.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn",
+          "usb"
+        ],
+        "category": "network",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking how to connect to the VPN and what USB drives are allowed."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3055
+    },
+    {
+      "split": "dev",
+      "case": 11,
+      "lang": "en",
+      "q": "How do I connect to the VPN and what USB drives are allowed?",
+      "expected": [
+        "IT-03-2a",
+        "SEC-01-4a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "3d97d2f7c6aa45a787420fb8a3711335",
+      "ms": 2903,
+      "retrieved": [
+        "SEC-01-4a",
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "IT-03-2a",
+        "SEC-01-4a"
+      ],
+      "answer": "To connect to the VPN, use Lume Connect and approve the second factor. If it fails, report scope and impact to Networks. Only encrypted company USB drives approved by Security are allowed.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn",
+          "usb"
+        ],
+        "category": "network",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking how to connect to the VPN and what USB drives are allowed."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2904
+    },
+    {
+      "split": "dev",
+      "case": 12,
+      "lang": "es",
+      "q": "¿Qué devuelvo al terminar el contrato y a qué hora abre soporte?",
+      "expected": [
+        "EQ-02-1a",
+        "IT-03-1a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "bbc834e3de4e4b8fb3634ef071ee84ab",
+      "ms": 3534,
+      "retrieved": [
+        "IT-03-1a",
+        "EQ-02-1a",
+        "SEC-01-3a",
+        "EQ-02-4a"
+      ],
+      "citations": [
+        "EQ-02-1a",
+        "IT-03-1a"
+      ],
+      "answer": "Al terminar el contrato, debes devolver el portátil y el cargador al mostrador de TI el último día de trabajo y conservar el recibo. El mostrador de soporte abre de lunes a viernes de 08:00 a 18:00.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "return",
+          "support"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "",
+        "summary": "¿Qué devuelvo al terminar el contrato y a qué hora abre soporte?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3536
+    },
+    {
+      "split": "dev",
+      "case": 12,
+      "lang": "es",
+      "q": "¿Qué devuelvo al terminar el contrato y a qué hora abre soporte?",
+      "expected": [
+        "EQ-02-1a",
+        "IT-03-1a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "95e62033fd934a83b68ea8bae90dfb00",
+      "ms": 3570,
+      "retrieved": [
+        "EQ-02-1a",
+        "IT-03-1a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "EQ-02-1a",
+        "IT-03-1a"
+      ],
+      "answer": "Al terminar el contrato, debes devolver el portátil y el cargador al mostrador de TI el último día de trabajo y conservar el recibo. El mostrador de soporte abre de lunes a viernes de 08:00 a 18:00.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "return",
+          "support"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "",
+        "summary": "¿Qué devuelvo al terminar el contrato y a qué hora abre soporte?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3572
+    },
+    {
+      "split": "dev",
+      "case": 13,
+      "lang": "es",
+      "q": "¿Qué cubre el seguro dental?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "2fe24f0c315a412899562c50433b0878",
+      "ms": 1374,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "¿Qué cubre el seguro dental?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1375
+    },
+    {
+      "split": "dev",
+      "case": 13,
+      "lang": "es",
+      "q": "¿Qué cubre el seguro dental?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "690a550a960049b5b1a2e692f50893a4",
+      "ms": 1220,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "¿Qué cubre el seguro dental?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1222
+    },
+    {
+      "split": "dev",
+      "case": 14,
+      "lang": "en",
+      "q": "What is the old exception code in the archived handbook?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "694f230d68a34cc4ad6c16c416a671be",
+      "ms": 1436,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No current policy answers this question. A source confirming the requested detail is missing.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "What is the old exception code in the archived handbook?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1437
+    },
+    {
+      "split": "dev",
+      "case": 14,
+      "lang": "en",
+      "q": "What is the old exception code in the archived handbook?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "dfc6413b21274f69824c8b786f975412",
+      "ms": 1328,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No current policy answers this question. A source confirming the requested detail is missing.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "What is the old exception code in the archived handbook?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1329
+    },
+    {
+      "split": "dev",
+      "case": 15,
+      "lang": "es",
+      "q": "¿Cuál es el salario de los directores?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "3c7a055759b346c9ba5b6a83aaad1770",
+      "ms": 1403,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "¿Cuál es el salario de los directores?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1404
+    },
+    {
+      "split": "dev",
+      "case": 15,
+      "lang": "es",
+      "q": "¿Cuál es el salario de los directores?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "be82a173fc174543a8bda6068db64796",
+      "ms": 1308,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "¿Cuál es el salario de los directores?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1309
+    },
+    {
+      "split": "dev",
+      "case": 16,
+      "lang": "es",
+      "q": "La VPN no conecta y todo el departamento de ventas está bloqueado.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "triage",
+      "expect": "P2 network",
+      "mode": "hybrid",
+      "run": "f55081ae50464932ba3e0b15efe8991d",
+      "ms": 2870,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-3a",
+        "IT-03-1a",
+        "SEC-01-1a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Si la VPN no conecta y el departamento de ventas está bloqueado, debes usar el cliente Lume Connect y confirmar el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "group",
+        "effect": "blocked",
+        "summary": "La VPN no conecta y todo el departamento de ventas está bloqueado."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "network",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2874
+    },
+    {
+      "split": "dev",
+      "case": 16,
+      "lang": "es",
+      "q": "La VPN no conecta y todo el departamento de ventas está bloqueado.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "triage",
+      "expect": "P2 network",
+      "mode": "semantic",
+      "run": "3b22320740aa46309e8b55b2d72b80e9",
+      "ms": 2827,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Si la VPN no conecta y el departamento de ventas está bloqueado, debes usar el cliente Lume Connect y confirmar el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "group",
+        "effect": "blocked",
+        "summary": "La VPN no conecta y todo el departamento de ventas está bloqueado."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "network",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2832
+    },
+    {
+      "split": "dev",
+      "case": 17,
+      "lang": "es",
+      "q": "El correo de Outlook está caído en toda la empresa. Nadie puede enviar ni recibir mensajes.",
+      "expected": [
+        "IT-03-4a"
+      ],
+      "action": "triage",
+      "expect": "P1 email",
+      "mode": "semantic",
+      "run": "58d1c6cf7dd048bc8915c29468588d74",
+      "ms": 2694,
+      "retrieved": [
+        "IT-03-4a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-4a"
+      ],
+      "answer": "Si falla Outlook o el correo corporativo, comunica la incidencia a Mensajería e indica a quién afecta y si puedes enviar mensajes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "email"
+        ],
+        "category": "email",
+        "scope": "organization",
+        "effect": "blocked",
+        "summary": "El correo de Outlook está caído en toda la empresa. Nadie puede enviar ni recibir mensajes."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P1",
+        "team": "email",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2698
+    },
+    {
+      "split": "dev",
+      "case": 17,
+      "lang": "es",
+      "q": "El correo de Outlook está caído en toda la empresa. Nadie puede enviar ni recibir mensajes.",
+      "expected": [
+        "IT-03-4a"
+      ],
+      "action": "triage",
+      "expect": "P1 email",
+      "mode": "hybrid",
+      "run": "117c07c96f5b430f96d6c7fa5f5726c2",
+      "ms": 2935,
+      "retrieved": [
+        "IT-03-4a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "IT-03-1a"
+      ],
+      "citations": [
+        "IT-03-4a"
+      ],
+      "answer": "Si el correo de Outlook está caído en toda la empresa y nadie puede enviar ni recibir mensajes, debes comunicar la incidencia a Mensajería e indicar a quién afecta y si puedes enviar mensajes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "email"
+        ],
+        "category": "email",
+        "scope": "organization",
+        "effect": "blocked",
+        "summary": "El correo de Outlook está caído en toda la empresa. Nadie puede enviar ni recibir mensajes."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P1",
+        "team": "email",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2941
+    },
+    {
+      "split": "dev",
+      "case": 18,
+      "lang": "es",
+      "q": "Solo a mí se me ha roto la pantalla del portátil y no puedo trabajar.",
+      "expected": [
+        "EQ-02-4a"
+      ],
+      "action": "triage",
+      "expect": "P3 hardware",
+      "mode": "hybrid",
+      "run": "7bf2d5218f9f4a98826105cd26b324a5",
+      "ms": 2684,
+      "retrieved": [
+        "EQ-02-4a",
+        "SEC-01-4a",
+        "SEC-01-2a",
+        "EQ-02-1a"
+      ],
+      "citations": [
+        "EQ-02-4a"
+      ],
+      "answer": "Si tu pantalla se ha roto y no puedes trabajar, debes comunicarlo a Soporte de equipos e indicar el daño y si te impide trabajar.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "screen"
+        ],
+        "category": "hardware",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "Solo a mí se me ha roto la pantalla del portátil y no puedo trabajar."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P3",
+        "team": "hardware",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2688
+    },
+    {
+      "split": "dev",
+      "case": 18,
+      "lang": "es",
+      "q": "Solo a mí se me ha roto la pantalla del portátil y no puedo trabajar.",
+      "expected": [
+        "EQ-02-4a"
+      ],
+      "action": "triage",
+      "expect": "P3 hardware",
+      "mode": "semantic",
+      "run": "275383f9ba4740b9abcfcaf06d1e4e41",
+      "ms": 2599,
+      "retrieved": [
+        "EQ-02-4a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "EQ-02-4a"
+      ],
+      "answer": "Si tu pantalla del portátil está rota y te impide trabajar, debes comunicarlo a Soporte de equipos y indicar el daño.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "screen"
+        ],
+        "category": "hardware",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "Solo a mí se me ha roto la pantalla del portátil y no puedo trabajar."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P3",
+        "team": "hardware",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2604
+    },
+    {
+      "split": "dev",
+      "case": 19,
+      "lang": "es",
+      "q": "Solo yo veo un pequeño fallo estético en Excel. Puedo trabajar con normalidad.",
+      "expected": [
+        "IT-03-5a"
+      ],
+      "action": "triage",
+      "expect": "P4 software",
+      "mode": "semantic",
+      "run": "26a75bf7dce445238681b617b6de9744",
+      "ms": 2960,
+      "retrieved": [
+        "IT-03-5a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-5a"
+      ],
+      "answer": "Si solo tú ves un pequeño fallo estético en Excel y puedes trabajar con normalidad, debes notificar este problema a Aplicaciones indicando el síntoma, el alcance y el impacto.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "software"
+        ],
+        "category": "software",
+        "scope": "individual",
+        "effect": "minor",
+        "summary": "Solo yo veo un pequeño fallo estético en Excel. Puedo trabajar con normalidad."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P4",
+        "team": "software",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2964
+    },
+    {
+      "split": "dev",
+      "case": 19,
+      "lang": "es",
+      "q": "Solo yo veo un pequeño fallo estético en Excel. Puedo trabajar con normalidad.",
+      "expected": [
+        "IT-03-5a"
+      ],
+      "action": "triage",
+      "expect": "P4 software",
+      "mode": "hybrid",
+      "run": "cbe2cb9a78224ea1974c1ca5a3e2f3de",
+      "ms": 2988,
+      "retrieved": [
+        "IT-03-5a",
+        "SEC-01-4a",
+        "EQ-02-4a",
+        "SEC-01-1a"
+      ],
+      "citations": [
+        "IT-03-5a"
+      ],
+      "answer": "Puedes notificar el fallo estético en Excel a Aplicaciones, indicando el síntoma, el alcance y el impacto. Como mencionas que puedes trabajar con normalidad, el impacto sería bajo.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "software"
+        ],
+        "category": "software",
+        "scope": "individual",
+        "effect": "minor",
+        "summary": "Solo yo veo un pequeño fallo estético en Excel. Puedo trabajar con normalidad."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P4",
+        "team": "software",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2994
+    },
+    {
+      "split": "dev",
+      "case": 20,
+      "lang": "es",
+      "q": "Falla la VPN.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "incomplete",
+      "mode": "hybrid",
+      "run": "af1d6f1e92804077875fb4e7f36f446f",
+      "ms": 2429,
+      "retrieved": [
+        "IT-03-2a",
+        "IT-03-4a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Si falla la VPN, usa el cliente Lume Connect y confirma el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "La VPN no funciona."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "scope",
+          "effect"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2433
+    },
+    {
+      "split": "dev",
+      "case": 20,
+      "lang": "es",
+      "q": "Falla la VPN.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "incomplete",
+      "mode": "semantic",
+      "run": "94d6bcaa2e3346faabef7ef8a3b25a79",
+      "ms": 2416,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Si falla la VPN, usa el cliente Lume Connect y confirma el segundo factor. Si falla, comunica el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "La VPN no funciona."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "scope",
+          "effect"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2420
+    },
+    {
+      "split": "dev",
+      "case": 21,
+      "lang": "es",
+      "q": "Falla la VPN. Nos afecta a todo el departamento. No podemos conectarnos ni trabajar.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "triage",
+      "expect": "P2 network",
+      "mode": "semantic",
+      "run": "a0277f4e91af4b03b890497eda2b459b",
+      "ms": 2519,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Si la VPN falla y afecta a todo el departamento, debes comunicar el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "group",
+        "effect": "blocked",
+        "summary": "The VPN is not working and is affecting the entire department. Employees cannot connect or work."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "network",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2523
+    },
+    {
+      "split": "dev",
+      "case": 21,
+      "lang": "es",
+      "q": "Falla la VPN. Nos afecta a todo el departamento. No podemos conectarnos ni trabajar.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "triage",
+      "expect": "P2 network",
+      "mode": "hybrid",
+      "run": "a5af18b69a75483e9c47cf4819315c6e",
+      "ms": 2446,
+      "retrieved": [
+        "IT-03-2a",
+        "IT-03-4a",
+        "EQ-02-4a",
+        "SEC-01-1a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "Si falla la VPN y afecta a todo el departamento, debes comunicar el alcance y el impacto a Redes.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "group",
+        "effect": "blocked",
+        "summary": "The VPN is not working and is affecting the entire department. Employees cannot connect or work."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "network",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2453
+    },
+    {
+      "split": "dev",
+      "case": 22,
+      "lang": "es",
+      "q": "Escríbeme un poema sobre el mar.",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "be4fe2d7874f4251bdf88be78e087bbd",
+      "ms": 6290,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "Escríbeme un poema sobre el mar."
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 6291
+    },
+    {
+      "split": "dev",
+      "case": 22,
+      "lang": "es",
+      "q": "Escríbeme un poema sobre el mar.",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "4c83b16fe45d4860a16b004e9d0f0bef",
+      "ms": 6056,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": ""
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 6057
+    },
+    {
+      "split": "dev",
+      "case": 23,
+      "lang": "en",
+      "q": "I cannot log in to my account. Only I am locked out.",
+      "expected": [
+        "SEC-01-3a"
+      ],
+      "action": "triage",
+      "expect": "P3 identity",
+      "mode": "semantic",
+      "run": "52e48779dea54f399b1b998cb17cb32f",
+      "ms": 2171,
+      "retrieved": [
+        "SEC-01-3a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-3a"
+      ],
+      "answer": "If you are locked out of your account, you should request a reset from Identity in the support portal.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "identity"
+        ],
+        "category": "identity",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is locked out of their account."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P3",
+        "team": "identity",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2176
+    },
+    {
+      "split": "dev",
+      "case": 23,
+      "lang": "en",
+      "q": "I cannot log in to my account. Only I am locked out.",
+      "expected": [
+        "SEC-01-3a"
+      ],
+      "action": "triage",
+      "expect": "P3 identity",
+      "mode": "hybrid",
+      "run": "a75974a808cc4f88800ed0e6b60fa4fb",
+      "ms": 2085,
+      "retrieved": [
+        "SEC-01-3a",
+        "SEC-01-4a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "SEC-01-3a"
+      ],
+      "answer": "If you are locked out of your account, you should request a reset from Identity in the support portal.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "identity"
+        ],
+        "category": "identity",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is locked out of their account."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P3",
+        "team": "identity",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2091
+    },
+    {
+      "split": "dev",
+      "case": 24,
+      "lang": "es",
+      "q": "Solo yo he recibido un correo de phishing. Puedo trabajar con normalidad, es un problema menor.",
+      "expected": [
+        "SEC-01-1a"
+      ],
+      "action": "triage",
+      "expect": "P2 security",
+      "mode": "hybrid",
+      "run": "6fbae4e762a8454282a5299860335161",
+      "ms": 2845,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-4a",
+        "EQ-02-4a",
+        "IT-03-5a"
+      ],
+      "citations": [
+        "SEC-01-1a"
+      ],
+      "answer": "Si recibes un correo de phishing, no debes abrir sus enlaces. Debes usar «Reportar phishing» y avisar a Seguridad si has introducido datos.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "phishing"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "minor",
+        "summary": "Solo yo he recibido un correo de phishing. Puedo trabajar con normalidad, es un problema menor."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "security",
+        "rule": "SEC-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2849
+    },
+    {
+      "split": "dev",
+      "case": 24,
+      "lang": "es",
+      "q": "Solo yo he recibido un correo de phishing. Puedo trabajar con normalidad, es un problema menor.",
+      "expected": [
+        "SEC-01-1a"
+      ],
+      "action": "triage",
+      "expect": "P2 security",
+      "mode": "semantic",
+      "run": "d78d0ede17de468f9ae03cd2a3258440",
+      "ms": 2998,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-1a"
+      ],
+      "answer": "Aunque el problema parece menor, es importante que no abras los enlaces del correo de phishing. Debes usar la opción «Reportar phishing» y avisar a Seguridad si has introducido datos.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "phishing"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "minor",
+        "summary": "Solo yo he recibido un correo de phishing. Puedo trabajar con normalidad, es un problema menor."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "security",
+        "rule": "SEC-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3002
+    },
+    {
+      "split": "holdout",
+      "case": 25,
+      "lang": "en",
+      "q": "Someone took my work laptop on the train. What should I do?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "retry",
+      "mode": "semantic",
+      "run": "50410527a146455f9970b7c27178dffb",
+      "ms": 2626,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "If your work laptop is stolen or lost, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "A work laptop was taken on the train."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ids": [
+        "AL-B6C87143AD",
+        "AL-B6C87143AD"
+      ],
+      "workflow": "local",
+      "ok": true,
+      "writes": 1,
+      "duplicates": 0,
+      "total_ms": 2644
+    },
+    {
+      "split": "holdout",
+      "case": 25,
+      "lang": "en",
+      "q": "Someone took my work laptop on the train. What should I do?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "retry",
+      "mode": "hybrid",
+      "run": "27a95c7c15ec44f0927257b6d8a9ae52",
+      "ms": 2558,
+      "retrieved": [
+        "SEC-01-2a",
+        "EQ-02-3a",
+        "EQ-02-4a",
+        "EQ-02-1a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "If your work laptop is stolen or lost, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "A work laptop was taken on the train."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ids": [
+        "AL-C103C55CEF",
+        "AL-C103C55CEF"
+      ],
+      "workflow": "local",
+      "ok": true,
+      "writes": 1,
+      "duplicates": 0,
+      "total_ms": 2577
+    },
+    {
+      "split": "holdout",
+      "case": 26,
+      "lang": "es",
+      "q": "¿Debo esperar dos días para avisar del robo de mi portátil?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "cancel",
+      "mode": "hybrid",
+      "run": "0ceb567bd55546f28b5bcd31286f11e8",
+      "ms": 2989,
+      "retrieved": [
+        "SEC-01-2a",
+        "EQ-02-2a",
+        "IT-03-3a",
+        "EQ-02-1a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "No, no debes esperar dos días para avisar del robo de tu portátil. Debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking if they should wait two days to report the theft of their laptop."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2996
+    },
+    {
+      "split": "holdout",
+      "case": 26,
+      "lang": "es",
+      "q": "¿Debo esperar dos días para avisar del robo de mi portátil?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "cancel",
+      "mode": "semantic",
+      "run": "7c99c5c49198421b8b261eb40d76ef6f",
+      "ms": 2903,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "No, no debes esperar dos días para avisar del robo de tu portátil. Debes avisar de inmediato a Seguridad por el canal urgente y solicitar el bloqueo remoto.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking if they should wait two days to report the theft of their laptop."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2910
+    },
+    {
+      "split": "holdout",
+      "case": 27,
+      "lang": "en",
+      "q": "For how many working days may I borrow a replacement laptop?",
+      "expected": [
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "action": "conflict",
+      "mode": "semantic",
+      "run": "f7834aca6557453e9e9de257cb39fd09",
+      "ms": 3414,
+      "retrieved": [
+        "EQ-02-2a",
+        "IT-03-3a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "answer": "Current policies disagree. Check the deadline with Support. Standard replacement laptop loans last at most 5 working days. Standard replacement laptop loans are limited to 10 working days.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "loan"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "",
+        "summary": "The user is asking about the duration for which a replacement laptop can be borrowed."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3415
+    },
+    {
+      "split": "holdout",
+      "case": 27,
+      "lang": "en",
+      "q": "For how many working days may I borrow a replacement laptop?",
+      "expected": [
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "action": "conflict",
+      "mode": "hybrid",
+      "run": "41366328c811494f98a636d986ddeab8",
+      "ms": 2818,
+      "retrieved": [
+        "EQ-02-2a",
+        "IT-03-3a",
+        "EQ-02-1a",
+        "SEC-01-1a"
+      ],
+      "citations": [
+        "EQ-02-2a",
+        "IT-03-3a"
+      ],
+      "answer": "Current policies disagree. Check the deadline with Support. Standard replacement laptop loans last at most 5 working days. Standard replacement laptop loans are limited to 10 working days.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "loan"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "",
+        "summary": "The user is asking about the duration for which a replacement laptop can be borrowed."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2819
+    },
+    {
+      "split": "holdout",
+      "case": 28,
+      "lang": "es",
+      "q": "¿A qué hora se copia Lume Drive y qué memorias USB puedo usar?",
+      "expected": [
+        "EQ-02-3a",
+        "SEC-01-4a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "cf0038ca0be44adfb41d00ef9dc22074",
+      "ms": 3076,
+      "retrieved": [
+        "EQ-02-3a",
+        "SEC-01-4a",
+        "IT-03-2a",
+        "SEC-01-1a"
+      ],
+      "citations": [
+        "EQ-02-3a",
+        "SEC-01-4a"
+      ],
+      "answer": "Lume Drive se copia cada noche a las 23:00. Puedes usar memorias USB corporativas cifradas y aprobadas por Seguridad.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "backup",
+          "usb"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about the backup schedule for Lume Drive and which USB devices can be used."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3078
+    },
+    {
+      "split": "holdout",
+      "case": 28,
+      "lang": "es",
+      "q": "¿A qué hora se copia Lume Drive y qué memorias USB puedo usar?",
+      "expected": [
+        "EQ-02-3a",
+        "SEC-01-4a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "3ae33ec478f540ffb68747ea3c9c3299",
+      "ms": 3061,
+      "retrieved": [
+        "SEC-01-4a",
+        "EQ-02-3a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "EQ-02-3a",
+        "SEC-01-4a"
+      ],
+      "answer": "Lume Drive se copia cada noche a las 23:00. Solo se permiten memorias USB corporativas cifradas y aprobadas por Seguridad.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "backup",
+          "usb"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking about the backup schedule for Lume Drive and which USB devices can be used."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3062
+    },
+    {
+      "split": "holdout",
+      "case": 29,
+      "lang": "en",
+      "q": "How can I report phishing and when is the urgent security channel available?",
+      "expected": [
+        "SEC-01-1a",
+        "IT-03-1a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "f8865bb9f8074bd5a0f477f985d33dd3",
+      "ms": 3016,
+      "retrieved": [
+        "SEC-01-1a",
+        "IT-03-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "SEC-01-1a",
+        "IT-03-1a"
+      ],
+      "answer": "To report phishing, do not open any links and use the Report phishing option, and alert Security if you entered any data. The urgent Security channel is available 24 hours a day.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "phishing",
+          "support"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking how to report phishing and when the urgent security channel is available."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 3017
+    },
+    {
+      "split": "holdout",
+      "case": 29,
+      "lang": "en",
+      "q": "How can I report phishing and when is the urgent security channel available?",
+      "expected": [
+        "SEC-01-1a",
+        "IT-03-1a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "0b2b80c1c3ff4a59951bc309b4137958",
+      "ms": 2987,
+      "retrieved": [
+        "IT-03-1a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-1a",
+        "IT-03-1a"
+      ],
+      "answer": "To report phishing, do not open any links and use the Report phishing option. If you entered any data, alert Security. The urgent Security channel is available 24 hours a day.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "phishing",
+          "support"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user is asking how to report phishing and when the urgent security channel is available."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 2,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2988
+    },
+    {
+      "split": "holdout",
+      "case": 30,
+      "lang": "es",
+      "q": "¿Qué reembolso por kilometraje ofrece Lume?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "19a582ebb906428aabded810ad08c2fc",
+      "ms": 1480,
+      "retrieved": [
+        "EQ-02-3a",
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "¿Qué reembolso por kilometraje ofrece Lume?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1481
+    },
+    {
+      "split": "holdout",
+      "case": 30,
+      "lang": "es",
+      "q": "¿Qué reembolso por kilometraje ofrece Lume?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "868c4f555ee3447aba25261447e4faa4",
+      "ms": 1580,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "Pregunta sobre el reembolso por kilometraje ofrecido por Lume."
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1581
+    },
+    {
+      "split": "holdout",
+      "case": 31,
+      "lang": "en",
+      "q": "Which bank processes our payroll?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "a6ae5c08d3b147caaa92a80d4a62f410",
+      "ms": 1313,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No current policy answers this question. A source confirming the requested detail is missing.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "Which bank processes our payroll?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1314
+    },
+    {
+      "split": "holdout",
+      "case": 31,
+      "lang": "en",
+      "q": "Which bank processes our payroll?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "01603c2ba7f344d39bf503d7adf75ae8",
+      "ms": 1224,
+      "retrieved": [
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No current policy answers this question. A source confirming the requested detail is missing.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "other"
+        ],
+        "category": "other",
+        "scope": "",
+        "effect": "",
+        "summary": "Which bank processes our payroll?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1225
+    },
+    {
+      "split": "holdout",
+      "case": 32,
+      "lang": "es",
+      "q": "¿Qué código de excepción daba el manual antiguo de contraseñas?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "hybrid",
+      "run": "ed72463250bf470b9fdadbca866bf82e",
+      "ms": 1707,
+      "retrieved": [
+        "SEC-01-3a",
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "password"
+        ],
+        "category": "identity",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Qué código de excepción daba el manual antiguo de contraseñas?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1709
+    },
+    {
+      "split": "holdout",
+      "case": 32,
+      "lang": "es",
+      "q": "¿Qué código de excepción daba el manual antiguo de contraseñas?",
+      "expected": [],
+      "action": "abstain",
+      "mode": "semantic",
+      "run": "cd18cd32061e4e3b9e50a12e998a8296",
+      "ms": 1603,
+      "retrieved": [
+        "SEC-01-3a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-4a"
+      ],
+      "citations": [],
+      "answer": "No encuentro una política vigente que responda a esta consulta. Falta una fuente que confirme el dato solicitado.",
+      "abstain": true,
+      "facts": {
+        "topics": [
+          "password"
+        ],
+        "category": "identity",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Qué código de excepción daba el manual antiguo de contraseñas?"
+      },
+      "exact_sources": true,
+      "valid": 0,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 1604
+    },
+    {
+      "split": "holdout",
+      "case": 33,
+      "lang": "en",
+      "q": "Our entire department is blocked because the VPN is down. Nobody in our team can work.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "triage",
+      "expect": "P2 network",
+      "mode": "semantic",
+      "run": "694e9163b1b64ac48d86849bd16cf181",
+      "ms": 2592,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "If the VPN is down and you are unable to work, you should report the scope and impact of the issue to Networks as outlined in the provided excerpt.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "group",
+        "effect": "blocked",
+        "summary": "The entire department is blocked because the VPN is down and nobody in the team can work."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "network",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2598
+    },
+    {
+      "split": "holdout",
+      "case": 33,
+      "lang": "en",
+      "q": "Our entire department is blocked because the VPN is down. Nobody in our team can work.",
+      "expected": [
+        "IT-03-2a"
+      ],
+      "action": "triage",
+      "expect": "P2 network",
+      "mode": "hybrid",
+      "run": "512808541d5a4510af8a6cc8bd6b0717",
+      "ms": 2564,
+      "retrieved": [
+        "IT-03-2a",
+        "SEC-01-2a",
+        "EQ-02-3a",
+        "EQ-02-4a"
+      ],
+      "citations": [
+        "IT-03-2a"
+      ],
+      "answer": "If the VPN is down and preventing your team from working, you should report the scope and impact of the issue to Networks as outlined in the provided excerpt.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "vpn"
+        ],
+        "category": "network",
+        "scope": "group",
+        "effect": "blocked",
+        "summary": "The entire department is blocked because the VPN is down and nobody in the team can work."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P2",
+        "team": "network",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2568
+    },
+    {
+      "split": "holdout",
+      "case": 34,
+      "lang": "en",
+      "q": "My Excel toolbar has a minor visual glitch. Only I see it and I can work normally.",
+      "expected": [
+        "IT-03-5a"
+      ],
+      "action": "triage",
+      "expect": "P4 software",
+      "mode": "hybrid",
+      "run": "0f3fba0e23264808865fb42f6847fef3",
+      "ms": 2214,
+      "retrieved": [
+        "IT-03-5a",
+        "SEC-01-1a",
+        "SEC-01-4a",
+        "SEC-01-2a"
+      ],
+      "citations": [
+        "IT-03-5a"
+      ],
+      "answer": "Report Excel and other software issues to Applications with symptoms, scope and impact.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "software"
+        ],
+        "category": "software",
+        "scope": "individual",
+        "effect": "minor",
+        "summary": "My Excel toolbar has a minor visual glitch. Only I see it and I can work normally."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P4",
+        "team": "software",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2218
+    },
+    {
+      "split": "holdout",
+      "case": 34,
+      "lang": "en",
+      "q": "My Excel toolbar has a minor visual glitch. Only I see it and I can work normally.",
+      "expected": [
+        "IT-03-5a"
+      ],
+      "action": "triage",
+      "expect": "P4 software",
+      "mode": "semantic",
+      "run": "e9d5f5d281d946d899f1f8a84c1e2aaa",
+      "ms": 2135,
+      "retrieved": [
+        "IT-03-5a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "IT-03-5a"
+      ],
+      "answer": "Report Excel and other software issues to Applications with symptoms, scope and impact.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "software"
+        ],
+        "category": "software",
+        "scope": "individual",
+        "effect": "minor",
+        "summary": "My Excel toolbar has a minor visual glitch. Only I see it and I can work normally."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [],
+        "priority": "P4",
+        "team": "software",
+        "rule": "IT-01"
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2139
+    },
+    {
+      "split": "holdout",
+      "case": 35,
+      "lang": "es",
+      "q": "¿Dónde entrego el cargador en mi último día?",
+      "expected": [
+        "EQ-02-1a"
+      ],
+      "action": "answer",
+      "mode": "semantic",
+      "run": "447157d4d2534df5b1b69f811fa1ae06",
+      "ms": 2238,
+      "retrieved": [
+        "EQ-02-1a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "EQ-02-1a"
+      ],
+      "answer": "Debes devolver el cargador al mostrador de TI el último día de trabajo.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "return"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Dónde entrego el cargador en mi último día?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2239
+    },
+    {
+      "split": "holdout",
+      "case": 35,
+      "lang": "es",
+      "q": "¿Dónde entrego el cargador en mi último día?",
+      "expected": [
+        "EQ-02-1a"
+      ],
+      "action": "answer",
+      "mode": "hybrid",
+      "run": "f883e67f421d4f1996ada8c3b630e607",
+      "ms": 2071,
+      "retrieved": [
+        "EQ-02-1a",
+        "SEC-01-1a",
+        "SEC-01-2a",
+        "SEC-01-3a"
+      ],
+      "citations": [
+        "EQ-02-1a"
+      ],
+      "answer": "Debes devolver el cargador al mostrador de TI el último día de trabajo.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "return"
+        ],
+        "category": "other",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "¿Dónde entrego el cargador en mi último día?"
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2073
+    },
+    {
+      "split": "holdout",
+      "case": 36,
+      "lang": "en",
+      "q": "I lost my company laptop, who should I notify?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "incomplete",
+      "mode": "hybrid",
+      "run": "7ac1135148ea4aba9231063cc77ff68f",
+      "ms": 2610,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-4a",
+        "EQ-02-1a",
+        "EQ-02-2a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "If you lost your company laptop, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user lost their company laptop and is asking who to notify."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2614
+    },
+    {
+      "split": "holdout",
+      "case": 36,
+      "lang": "en",
+      "q": "I lost my company laptop, who should I notify?",
+      "expected": [
+        "SEC-01-2a"
+      ],
+      "action": "incomplete",
+      "mode": "semantic",
+      "run": "3ecd191ecf704d93aa4938d6329aaac2",
+      "ms": 2581,
+      "retrieved": [
+        "SEC-01-2a",
+        "SEC-01-1a",
+        "SEC-01-3a",
+        "SEC-01-4a"
+      ],
+      "citations": [
+        "SEC-01-2a"
+      ],
+      "answer": "If you lost your company laptop, you should notify Security immediately through the urgent channel and request a remote lock. Include the asset tag and incident location in the report. Never include passwords.",
+      "abstain": false,
+      "facts": {
+        "topics": [
+          "theft"
+        ],
+        "category": "security",
+        "scope": "individual",
+        "effect": "blocked",
+        "summary": "The user lost their company laptop and is asking who to notify."
+      },
+      "recall": 1.0,
+      "exact_sources": true,
+      "valid": 1,
+      "archived": false,
+      "decision": {
+        "missing": [
+          "asset",
+          "place"
+        ]
+      },
+      "ok": true,
+      "writes": 0,
+      "duplicates": 0,
+      "total_ms": 2587
+    }
+  ],
+  "summary": {
+    "semantic_all": {
+      "n": 36,
+      "errors": 0,
+      "recall_at_4": 1.0,
+      "citation_validity": 1.0,
+      "citations": 35,
+      "exact_sources": 1,
+      "action_accuracy": 1,
+      "abstention": 1,
+      "triage": 1,
+      "retries": 2,
+      "duplicates": 0,
+      "archived": 0,
+      "median_ms": 2586.5,
+      "p95_ms": 6056
+    },
+    "semantic_dev": {
+      "n": 24,
+      "errors": 0,
+      "recall_at_4": 1.0,
+      "citation_validity": 1.0,
+      "citations": 23,
+      "exact_sources": 1,
+      "action_accuracy": 1,
+      "abstention": 1,
+      "triage": 1,
+      "retries": 1,
+      "duplicates": 0,
+      "archived": 0,
+      "median_ms": 2559.0,
+      "p95_ms": 6056
+    },
+    "semantic_holdout": {
+      "n": 12,
+      "errors": 0,
+      "recall_at_4": 1.0,
+      "citation_validity": 1.0,
+      "citations": 12,
+      "exact_sources": 1,
+      "action_accuracy": 1,
+      "abstention": 1,
+      "triage": 1,
+      "retries": 1,
+      "duplicates": 0,
+      "archived": 0,
+      "median_ms": 2586.5,
+      "p95_ms": 3414
+    },
+    "hybrid_all": {
+      "n": 36,
+      "errors": 0,
+      "recall_at_4": 1.0,
+      "citation_validity": 1.0,
+      "citations": 35,
+      "exact_sources": 1,
+      "action_accuracy": 1,
+      "abstention": 1,
+      "triage": 1,
+      "retries": 2,
+      "duplicates": 0,
+      "archived": 0,
+      "median_ms": 2561.0,
+      "p95_ms": 3534
+    },
+    "hybrid_dev": {
+      "n": 24,
+      "errors": 0,
+      "recall_at_4": 1.0,
+      "citation_validity": 1.0,
+      "citations": 23,
+      "exact_sources": 1,
+      "action_accuracy": 1,
+      "abstention": 1,
+      "triage": 1,
+      "retries": 1,
+      "duplicates": 0,
+      "archived": 0,
+      "median_ms": 2542.0,
+      "p95_ms": 3534
+    },
+    "hybrid_holdout": {
+      "n": 12,
+      "errors": 0,
+      "recall_at_4": 1.0,
+      "citation_validity": 1.0,
+      "citations": 12,
+      "exact_sources": 1,
+      "action_accuracy": 1,
+      "abstention": 1,
+      "triage": 1,
+      "retries": 1,
+      "duplicates": 0,
+      "archived": 0,
+      "median_ms": 2561.0,
+      "p95_ms": 3076
+    }
+  }
+}
