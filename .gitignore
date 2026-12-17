@@ -11,3 +11,5 @@ node_modules/
 *.log
 *.tmp
 evidence/*.partial.json
+
+dist/

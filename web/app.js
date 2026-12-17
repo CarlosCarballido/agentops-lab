@@ -1,4 +1,9 @@
 const $=id=>document.getElementById(id)
+const initialLanguage=location.hash.slice(1)
+if(['es','en'].includes(initialLanguage)){
+ localStorage.labLang=initialLanguage
+ history.replaceState(null,'',location.pathname)
+}
 let lang=localStorage.labLang||'es',run=null,tab='src',busy=false,info={},error='',editing=false,pending=null
 const t=(a,b)=>lang==='es'?a:b
 const runKey=()=>info.recordings?'labReplayRun':(info.workflow==='n8n'?'labStackRun':'labRun')
@@ -145,7 +150,7 @@ function renderReplay(){
  $('scenario').onchange=()=>{$('full-question').textContent=$('scenario').value}
  $('scenario').onchange()
  document.querySelector('.replay label').textContent=t('Consulta grabada','Recorded question')
- document.querySelector('.replay p').textContent=t('Respuestas guardadas de Qwen. Las ediciones y los registros se hacen en esta demo.','Saved Qwen answers. Edits and tickets are local to this demo.')
+ document.querySelector('.replay p').textContent=t('Respuestas grabadas de Qwen. La aprobación y la automatización se simulan con un registro local.','Recorded Qwen answers. Approval and automation are simulated using a local record.')
  document.querySelector('.online').textContent=t('Demo grabada','Recorded demo')
  $('info').textContent=t('Sin conexión · SQLite de demostración','Offline · Demo SQLite database')
  $('chat').querySelector('.pulse')?.replaceChildren(t('Procesando…','Processing…'))

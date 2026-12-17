@@ -180,3 +180,16 @@ python3.12 retire.py --volumes --apply
 Para borrar también los datos de prueba, añade `--tickets` a la vista previa y a su ejecución. Para limitar la retirada a los datos del modo rápido sin Docker usa `python3.12 retire.py --local --tickets` y, tras revisarlo, añade `--apply`. La opción borra SQLite y sus diarios, incluidas las trazas. Los JSON conservan ejemplos ficticios. El código, las evidencias, el corpus, la caché local, las imágenes y los pesos de Ollama se conservan siempre. No se usa limpieza global de Docker.
 
 **Uso previsto** · Demo local de un usuario con datos ficticios. No hay autenticación multiusuario ni autorización por propietario. No publiques los puertos ni introduzcas datos de personas reales.
+
+## Windows desktop
+
+AgentOps Lab for Windows includes an offline demo and an optional full local AI
+stack. The demo presents recorded answers in English and Spanish, with document
+citations, incident triage and simulated approval and automation. Full mode
+uses your local Docker and Ollama installations.
+
+When a validated Windows release is available, download its installer or
+portable ZIP from [GitHub Releases](https://github.com/CarlosCarballido/agentops-lab/releases)
+and verify the SHA-256 checksum. Launch AgentOps Lab and select a mode. See the
+[installation guide](installer/INSTALL.md) for requirements, troubleshooting and
+data locations.
