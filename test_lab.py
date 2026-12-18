@@ -142,6 +142,14 @@ class TestLab(unittest.TestCase):
         with patch.object(rag,"QDRANT","http://fake"),patch.object(rag,"embed",lambda texts:[[1]]*len(texts)),patch.object(rag,"http",fake):
             with self.assertRaises(RuntimeError):
                 rag.ingest()
+    def test_policy_index_only_lists_current_documents_once(self):
+        policies = lab.api("/api/info")["policies"]
+        active = {p["doc"]: p for p in rag.ACTIVE.values()}
+        self.assertCountEqual([p["doc"] for p in policies], active.keys())
+        for policy in policies:
+            page = active[policy["doc"]]
+            self.assertEqual(policy, {key: page[key] for key in ("doc", "version", "title")})
+
     def test_all_recordings_without_inference(self):
         from replay import Recordings
         records=Recordings(Path("evidence/evaluation-local.json"))

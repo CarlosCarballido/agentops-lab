@@ -42,15 +42,15 @@ jobs:
         with:
           name: agentops-lab-windows
           path: |
-            dist/AgentOps-Lab-Setup-v1.0.0.exe
-            dist/AgentOps-Lab-Portable-v1.0.0.zip
+            dist/AgentOps-Lab-Setup-v1.1.0.exe
+            dist/AgentOps-Lab-Portable-v1.1.0.zip
             dist/SHA256SUMS.txt
             installer/INSTALL.md
             installer/RELEASE-NOTES.md
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/tags/v1.0.0'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/tags/v1.1.0'
     runs-on: windows-2022
     permissions:
       actions: read
@@ -65,7 +65,7 @@ jobs:
           $record = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:BUILD_RUN" | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0 -or $record.event -ne 'push' -or
               $record.path -ne '.github/workflows/build-windows.yml' -or
-              $record.conclusion -ne 'success' -or $record.head_branch -ne 'v1.0.0' -or
+              $record.conclusion -ne 'success' -or $record.head_branch -ne 'v1.1.0' -or
               $record.head_sha -ne $env:GITHUB_SHA) { throw 'Run does not match the current tag' }
       - uses: actions/download-artifact@v4
         with:
@@ -76,10 +76,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $names = 'AgentOps-Lab-Setup-v1.0.0.exe', 'AgentOps-Lab-Portable-v1.0.0.zip'
+          $names = 'AgentOps-Lab-Setup-v1.1.0.exe', 'AgentOps-Lab-Portable-v1.1.0.zip'
           $manifest = Get-Content dist/SHA256SUMS.txt
           foreach ($name in $names) {
             $hash = (Get-FileHash -LiteralPath (Join-Path dist $name)).Hash.ToLowerInvariant()
             if ($manifest -cnotcontains "$hash  $name") { throw "Checksum mismatch for $name" }
           }
-          gh release create v1.0.0 --repo $env:GITHUB_REPOSITORY --verify-tag --title 'AgentOps Lab v1.0.0' --notes-file installer/RELEASE-NOTES.md dist/AgentOps-Lab-Setup-v1.0.0.exe dist/AgentOps-Lab-Portable-v1.0.0.zip dist/SHA256SUMS.txt installer/INSTALL.md
+          gh release create v1.1.0 --repo $env:GITHUB_REPOSITORY --verify-tag --title 'AgentOps Lab v1.1.0' --notes-file installer/RELEASE-NOTES.md dist/AgentOps-Lab-Setup-v1.1.0.exe dist/AgentOps-Lab-Portable-v1.1.0.zip dist/SHA256SUMS.txt installer/INSTALL.md

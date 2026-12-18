@@ -24,6 +24,19 @@ const label=k=>({
 }[k]||t('Revisa los datos o la conexión.','Check your input or connection.'))
 const example=()=>info.recordings?.find(x=>x.lang===lang)?.q||t('Me han robado el portátil de trabajo. ¿Qué tengo que hacer?','My work laptop was stolen. What should I do?')
 const btn=(id,text,cl='')=>'<button id="'+id+'" class="'+cl+'">'+text+'</button>'
+const paths={
+ plus:'M5 12h14M12 5v14',
+ right:'M4 12h16m-7-7 7 7-7 7',
+ up:'M12 20V4m-7 7 7-7 7 7',
+ down:'m6 9 6 6 6-6',
+ close:'m6 6 12 12M6 18 18 6',
+ file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6',
+ history:'M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2',
+ laptop:'M4 16V5h16v11M4 16h16l2 4H2z',
+ check:'m4 12 5 5L20 6',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14'
+}
+const icon=name=>`<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
 async function api(url,data){
  const res=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
  const out=await res.json()
@@ -38,8 +51,15 @@ async function load(url,data){
   editing=false
   if(['registered','confirmed','cancelled'].includes(run.state))tab='track'
   $('q').value=''
+  if($('scenario'))$('scenario').value=''
  }catch(e){error=label(e.message)}
  busy=false;render()
+ const next=error?document.querySelector('[role=alert]'):document.querySelector('#chat article, .question')
+ if(next){
+  next.tabIndex=-1
+  next.focus({preventScroll:true})
+  if(next.getBoundingClientRect().top<0||next.getBoundingClientRect().top>innerHeight-80)next.scrollIntoView({block:'start'})
+ }
 }
 function ask(q){
  if(!q.trim())return
@@ -55,48 +75,112 @@ function ask(q){
 function act(op,fields){load('/api/runs/'+run.id,{op,version:run.version,fields})}
 function draft(){
  const {state:s,decision:d,fields:f}=run
- if(s==='answer')return run.abstain?'':btn('open',t('Abrir incidencia','Open ticket')+'  →','primary')
+ if(s==='answer')return run.abstain?'':btn('open',t('Abrir incidencia','Open ticket')+icon('right'),'primary')
  const keys=f.theft?['summary','asset','place']:['summary','category','scope','effect']
  const choices={scope:['','individual','group','organization'],effect:['','blocked','degraded','minor'],category:['security','network','identity','hardware','software','email','other']}
- let out='<article class="'+s+'"><div class="row"><strong>'+label(s)+'</strong><code>v'+run.version+'</code></div>'
+ let out='<article class="'+s+'"><div class="row"><h3>'+(s==='registered'?icon('check'):'')+label(s)+'</h3><code>v'+run.version+'</code></div>'
  if(s==='cancelled')return out+'<p>'+t('No se creó ninguna incidencia.','No ticket was created.')+'</p></article>'
  if(s==='missing'||editing){
-  out+='<p>'+(s==='missing'?t('¿Puedes indicar lo que falta? ','Can you provide the missing details? ')+d.missing.map(label).join(' · '):t('Corrige los datos antes de confirmar.','Correct the details before confirming.'))+'</p><form id="details">'
+  out+='<p>'+(s==='missing'?t('Completa los campos pendientes','Fill in the missing fields')+' · '+d.missing.map(label).join(' · '):t('Revisa los datos antes de confirmar','Check the details before confirming'))+'</p><form id="details">'
   for(const k of keys){
    const attrs=' name="'+k+'" id="'+k+'" required '
    out+='<label>'+label(k)+(choices[k]?'<select '+attrs+'>'+choices[k].map(a=>'<option value="'+a+'" '+(f[k]===a?'selected':'')+'>'+(a?label(a):'—')+'</option>').join('')+'</select>':'<input '+attrs+' maxlength="130" '+(k==='asset'?'pattern="[A-Za-z]{2,6}-[0-9]{2,8}" placeholder="LM-204"':k==='place'?'placeholder="Santiago"':'')+' value="'+h(f[k])+'">')+'</label>'
   }
-  out+=btn('review',t('Revisar propuesta','Review proposal'),'primary')+'</form>'
+  out+='</form><div class="actions"><button id="review" form="details" class="primary">'+t('Revisar propuesta','Review proposal')+'</button>'
  }else{
-  if(run.ticket)out+='<h2>'+run.ticket+'</h2>'
-  out+='<p>'+h(f.summary)+'</p><dl>'+keys.slice(1).map(k=>'<dt>'+label(k)+'</dt><dd>'+h(choices[k]?label(f[k]):f[k])+'</dd>').join('')+'</dl><strong class="badge">'+d.priority+' · '+label(d.team)+'</strong>'
-  out+='<p class="reason">'+d.rule+' · '+(d.rule==='SEC-02'?t('Un equipo fuera de control requiere intervención urgente de Seguridad.','Loss of device custody requires urgent Security intervention.'):d.rule==='SEC-01'?t('Seguridad exige como mínimo P2.','Security requires at least P2.'):label(f.scope)+' × '+label(f.effect))+'</p>'
+  if(run.ticket)out+='<h2 class="ticket">'+h(run.ticket)+'</h2>'
+  out+='<p>'+h(f.summary)+'</p><dl>'+keys.slice(1).map(k=>'<dt>'+label(k)+'</dt><dd>'+h(choices[k]?label(f[k]):f[k])+'</dd>').join('')+'</dl>'
+  out+='<div class="decision"><span>'+t('Prioridad','Priority')+'</span><strong class="priority '+h(d.priority)+'">'+h(d.priority)+'</strong><strong>'+label(d.team)+'</strong></div>'
+  out+='<p class="reason">'+h(d.rule)+' · '+(d.rule==='SEC-02'?t('Seguridad debe intervenir de inmediato si un equipo se pierde o es robado','Security must act immediately if a device is lost or stolen'):d.rule==='SEC-01'?t('Seguridad exige como mínimo P2','Security requires at least P2'):label(f.scope)+' × '+label(f.effect))+'</p>'
+  out+='<div class="actions">'
   if(s==='draft')out+=btn('confirm',t('Confirmar','Confirm')+' v'+run.version,'primary')+btn('edit',t('Editar','Edit'))
   if(s==='confirmed')out+=btn('confirm',t('Reintentar registro','Retry registration'),'primary')
  }
  if(['draft','missing'].includes(s))out+=btn('cancel',t('Cancelar','Cancel'),'quiet')
- return out+'</article>'
+ return out+'</div></article>'
 }
-const meta=p=>h(p.doc)+' · v'+h(p.version)+' · p. '+p.page
+const meta=p=>h(p.doc)+' · v'+h(p.version)+' · p. '+h(p.page)
+const titleOf=p=>h(p.title[lang==='es'?0:1])
+const reference=i=>'<span class="reference">'+(i+1)+'</span>'
+function sources(){
+ if(!run?.sources.length){
+  const policies=info.policies||[]
+  const title=run?t('Sin fuentes citadas','No sources cited'):t('Políticas disponibles','Available policies')
+  const description=run?t('Esta respuesta no incluye referencias a las políticas de Lume','This answer has no references to Lume policies'):
+   t('Al hacer una consulta, verás aquí los fragmentos citados en la respuesta','Ask a question to see the passages cited in the answer')
+  return `<div class="empty"><h3>${title}</h3><p>${description}</p>
+   ${run?'':'<ul>'+policies.map(p=>`<li>${icon('file')}<span>${titleOf(p)}<code>${h(p.doc)} · v${h(p.version)}</code></span></li>`).join('')+'</ul>'}</div>`
+ }
+ return run.sources.map((p,i)=>`<div class="source">
+   <div class="marker">${reference(i)}<code>${meta(p)}</code></div>
+   <h3>${titleOf(p)}</h3>
+   <blockquote>${h(p[lang])}</blockquote>
+   <small>${h(p.id)} · ${t('Vigente desde el ','Effective ')}${h(p.from)}</small>
+   <button data-source="${i}">${icon('book')}${t('Ver documento','View document')}</button>
+  </div>`).join('')
+}
+function activity(){
+ const idLabel=t('ID de incidencia','Ticket ID')
+ const lookup=`<form id="lookup"><label for="ticket-id">${idLabel}</label>
+  <input id="ticket-id" name="ticket" placeholder="AL-…" required>
+  <button>${t('Consultar','Look up')}</button></form>`
+ if(!run)return lookup+'<p class="note">'+t('Introduce el ID de una incidencia registrada para consultar su historial','Enter a registered ticket ID to view its history')+'</p>'
+ const events=run.events.map(e=>{
+  const details=[e.rule,e.priority,e.ticket,e.execution,e.retrieved?.join(', ')].filter(Boolean).join(' · ')
+  return `<li class="event"><div class="row"><strong>${label(e.event)}</strong><code>v${e.version}</code></div>
+   <small>${h(e.time.slice(11,19))} UTC</small>${details?'<code>'+h(details)+'</code>':''}</li>`
+ }).join('')
+ return lookup+`<div class="run-id">${t('Ejecución','Run')}<code>${h(run.id)}</code></div><ol>${events}</ol>`
+}
 function panel(){
- $('src').className=tab==='src'?'active':''
- $('track').className=tab==='track'?'active':''
- const lookup='<form id="lookup"><input aria-label="ID" placeholder="AL-…" required><button>'+t('Consultar','Look up')+'</button></form>'
- let body=''
- if(tab==='track'){
-  body=lookup
-  if(run)body+='<small>RUN · '+run.id+'</small>'+run.events.map(e=>'<div class="event"><b>'+label(e.event)+'</b> · v'+e.version+'<br><small>'+e.time.slice(11,19)+' UTC · '+h([e.rule,e.priority,e.ticket,e.execution,e.retrieved?.join(', ')].filter(Boolean).join(' '))+'</small></div>').join('')
- }else if(!run?.sources.length){
-  body='<div class="empty"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4h16l9 9v29H12zM28 4v10h9M18 22h13m-13 6h13m-13 6h7"/></svg><h3>'+t('Fuentes verificables','Verifiable sources')+'</h3>'+t('Aquí podrás consultar los fragmentos que respaldan cada respuesta.','Review the excerpts supporting each answer here.')+'</div>'
- }else body=run.sources.map((p,i)=>'<div class="source"><small>['+(i+1)+'] '+meta(p)+'</small><h3>'+h(p.title[lang==='es'?0:1])+'</h3><blockquote>'+h(p[lang])+'</blockquote><small>'+p.id+' · '+t('Desde ','From ')+p.from+'</small><button data-source="'+i+'">'+t('Ver documento','View document')+' ↗</button></div>').join('')
- $('panel').innerHTML=body
- if($('lookup'))$('lookup').onsubmit=e=>{e.preventDefault();load('/api/tickets/'+encodeURIComponent(e.target.firstChild.value.trim().toUpperCase()))}
+ for(const id of ['src','track'])$(id).setAttribute('aria-pressed',String(tab===id))
+ $('panel').setAttribute('aria-labelledby',tab)
+ $('panel').innerHTML=tab==='track'?activity():sources()
+ if($('lookup'))$('lookup').onsubmit=e=>{
+  e.preventDefault()
+  load('/api/tickets/'+encodeURIComponent(e.target.elements.ticket.value.trim().toUpperCase()))
+ }
 }
 async function showDoc(i){
- const p=run.sources[i],pages=await api('/api/docs/'+p.doc)
- $('doc').innerHTML=btn('close','×')+'<h2>'+h(p.title[lang==='es'?0:1])+'</h2>'+pages.map(a=>'<article id="'+a.id+'" class="'+(a.id===p.id?'focus':'')+'"><small>'+meta(a)+' · '+a.id+'</small><p>'+h(a[lang])+'</p></article>').join('')
+ const current=run,p=current.sources[i]
+ let pages
+ try{
+  pages=await api('/api/docs/'+encodeURIComponent(p.doc))
+ }catch{
+  if(current===run){
+   error=t('No se pudo abrir el documento. Vuelve a intentarlo.','Could not open the document. Please try again.')
+   render()
+  }
+  return
+ }
+ if(current!==run||$('doc').open)return
+ $('doc').innerHTML=`<div class="row doc-heading">
+  <h2 id="doc-title">${titleOf(p)}</h2>
+  <button id="close" aria-label="${t('Cerrar','Close')}">${icon('close')}</button>
+ </div><div class="pages">${pages.map(a=>`<article id="${h(a.id)}" class="${a.id===p.id?'focus':''}">
+   <div class="marker">${a.id===p.id?reference(Number(i)):''}<code>${meta(a)} · ${h(a.id)}</code></div>
+   <p>${h(a[lang])}</p></article>`).join('')}</div>`
  $('close').onclick=()=>$('doc').close()
- $('doc').showModal();$(p.id).scrollIntoView({block:'nearest'})
+ $('doc').showModal()
+ $(p.id)?.scrollIntoView({block:'center'})
+}
+function welcome(){
+ const suggestions=[t('¿Cómo conecto la VPN?','How do I connect to the VPN?'),t('¿Cuánto dura el préstamo de un portátil?','How long is a replacement laptop loan?'),t('¿Qué cubre el seguro dental?','What does dental insurance cover?')]
+ return `<div class="welcome">
+   <h2>${t('Consulta las políticas de Lume','Explore Lume policies')}</h2>
+   <p>${t('Revisa las fuentes de la respuesta y prepara una incidencia de TI si necesitas ayuda','Review the sources behind the answer and prepare an IT ticket if you need help')}</p>
+   <button id="demo" class="example">
+    <span><small>${icon('laptop')}${t('Ejemplo guiado','Guided example')}</small>${h(example())}</span>
+    ${icon('right')}
+   </button>
+   ${info.recordings?'':'<div class="more">'+suggestions.map(q=>'<button data-ask>'+q+'</button>').join('')+'</div>'}
+  </div>`
+}
+function conversation(){
+ const citations=run.sources.map((p,i)=>`<button data-source="${i}" class="cite">${reference(i)}${meta(p)}</button>`).join('')
+ return `<div class="question" lang="${h(run.lang)}">${h(run.q)}</div>
+  <strong class="agent">Lume</strong><p lang="${h(run.lang)}">${h(run.answer)}</p>
+  ${citations?'<div class="citations">'+citations+'</div>':''}${draft()}`
 }
 function render(){
  const previous=$('details')
@@ -105,27 +189,29 @@ function render(){
   ? Array.from(previous.elements).filter(el=>el.name).map(el=>[el.name,el.value]) : []
  document.documentElement.lang=lang
  $('lang').textContent=t('EN','ES')
+ $('lang').setAttribute('aria-label',t('Cambiar a inglés','Switch to Spanish'))
  $('heading').textContent=t('Asistente de TI','IT assistant')
- $('reset').textContent=t('＋ Nueva consulta','＋ New chat')
- $('src').textContent=t('Fuentes','Sources')+' ('+(run?.sources.length||0)+')'
- $('track').textContent=t('Seguimiento','Activity')
- $('q').placeholder=t('Escribe tu consulta…','Ask a question…')
+ $('reset').innerHTML=icon('plus')+t('Nueva consulta','New chat')
+ $('src').innerHTML=icon('book')+t('Fuentes','Sources')+(run?'<span class="count">'+run.sources.length+'</span>':'')
+ $('track').innerHTML=icon('history')+t('Seguimiento','Activity')
+ $('q').placeholder=t('Escribe tu consulta','Ask a question')
+ $('q').setAttribute('aria-label',$('q').placeholder)
+ $('send').innerHTML=icon('up')
+ $('send').setAttribute('aria-label',t('Enviar consulta','Send question'))
  $('hint').textContent=t('Entorno de prueba · Usa solo datos ficticios','Test environment · Use fictional data only')
- $('info').textContent=[info.model,info.index,info.workflow==='local'?t('Registro local · sin n8n','Local registration · no n8n'):'n8n'].join('   /   ')
- let body=''
- if(run){
-  body='<div class="question">'+h(run.q)+'</div><div class="agent">✳ &nbsp; Lume</div><p>'+h(run.answer)+'</p>'+run.sources.map((p,i)=>'<button data-source="'+i+'" class="cite">['+(i+1)+'] '+meta(p)+'</button>').join('')+'<div>'+draft()+'</div>'
- }else if(!busy){
-  body='<div class="welcome"><div class="star">✳</div><h2>'+t('¿En qué puedo ayudarte?','How can I help?')+'</h2><p>'+t('Consulta las políticas de Lume o prepara una incidencia para el equipo de TI.','Explore Lume policies or prepare a ticket for IT.')+'</p>'+btn('demo','<small>'+t('EJEMPLO GUIADO','GUIDED EXAMPLE')+' ↗</small>'+example(),'example')+'</div>'
- }
- if(!busy&&!run)body+='<div class="more">'+[t('¿Cómo conecto la VPN?','How do I connect to the VPN?'),t('¿Cuánto dura el préstamo de un portátil?','How long is a replacement laptop loan?'),t('¿Qué cubre el seguro dental?','What does dental insurance cover?')].map(q=>'<button data-ask>'+q+'</button>').join('')+'</div>'
- $('chat').innerHTML=body+(busy?'<p class="pulse">'+(run?t('Procesando…','Processing…'):t('Buscando fuentes con Qwen… La primera consulta puede tardar un minuto.','Searching sources with Qwen… The first question may take a minute.'))+'</p>':'')+(error?'<p role="alert">'+h(error)+'</p>':'')
+ document.querySelector('.online').textContent=info.recordings?t('Demo grabada','Recorded demo'):'Local'
+ $('info').textContent=info.recordings?t('Sin conexión · SQLite de demostración','Offline · Demo SQLite database'):
+  [info.model,info.index,info.workflow==='local'?t('Registro local · sin n8n','Local registration · no n8n'):'n8n'].join('  /  ')
+ const body=run?conversation():busy?'':welcome()
+ const status=run||info.recordings?t('Procesando…','Processing…'):t('Buscando fuentes con Qwen… La primera consulta puede tardar un minuto.','Searching sources with Qwen… The first question may take a minute.')
+ $('chat').innerHTML=body+(busy?'<p class="status">'+status+'</p>':'')+(error?'<p role="alert">'+h(error)+'</p>':'')
  if(info.recordings)renderReplay()
  panel()
  document.querySelectorAll('button,input,select').forEach(el=>el.disabled=busy)
+ if(info.recordings)$('send').disabled=busy||!$('scenario').value
  if($('demo'))$('demo').onclick=()=>ask(example())
  for(const k of ['open','cancel','confirm'])if($(k))$(k).onclick=()=>act(k)
- if($('edit'))$('edit').onclick=()=>{editing=true;render()}
+ if($('edit'))$('edit').onclick=()=>{editing=true;render();$('summary').focus()}
  if($('details')){
   $('details').dataset.version=draftKey
   for(const [key,value] of unsaved)$('details').elements.namedItem(key).value=value
@@ -133,28 +219,36 @@ function render(){
  }
 }
 $('composer').onsubmit=e=>{e.preventDefault();ask(info.recordings?$('scenario').value:$('q').value)}
-$('reset').onclick=()=>{run=null;pending=null;error='';editing=false;tab='src';delete localStorage[runKey()];$('q').value='';render()}
+$('reset').onclick=()=>{run=null;pending=null;error='';editing=false;tab='src';delete localStorage[runKey()];$('q').value='';if($('scenario'))$('scenario').value='';render();($('scenario')||$('q')).focus()}
 $('lang').onclick=()=>{lang=localStorage.labLang=t('en','es');render()}
 for(const id of ['src','track'])$(id).onclick=()=>{tab=id;panel()}
 document.onclick=e=>{const el=e.target.closest('[data-source]');if(el)showDoc(el.dataset.source);if(e.target.matches('[data-ask]'))ask(e.target.textContent)}
 function renderReplay(){
  const questions=info.recordings.filter(x=>x.lang===lang).map(x=>x.q)
- const existing=$('scenario')?.value
  if(!$('scenario')){
   $('q').hidden=true
   $('q').required=false
-  $('composer').insertAdjacentHTML('afterbegin','<div class="replay"><label for="scenario"></label><select id="scenario"></select><div id="full-question"></div><p></p></div>')
+  $('composer').classList.add('replay')
+  $('composer').insertAdjacentHTML('afterbegin',`
+   <div class="row"><label for="scenario"></label><small id="total"></small></div>
+   <div class="picker">
+    <select required id="scenario"></select>
+    <span id="full-question" aria-hidden="true"></span>${icon('down')}
+   </div>`)
+  $('composer').insertAdjacentHTML('beforeend','<small id="recording-note"></small>')
  }
- $('scenario').replaceChildren(...questions.map(q=>new Option(q,q)))
- if(questions.includes(existing))$('scenario').value=existing
- $('scenario').onchange=()=>{$('full-question').textContent=$('scenario').value}
- $('scenario').onchange()
+ const select=$('scenario')
+ const existing=select.value
+ const placeholder=new Option(t('Elige una consulta','Choose a question'),'')
+ placeholder.disabled=true
+ select.replaceChildren(placeholder,...questions.map(q=>new Option(q,q)))
+ select.value=questions.includes(existing)?existing:''
+ const displayQuestion=()=>$('full-question').textContent=select.value||placeholder.text
+ select.onchange=()=>{displayQuestion();$('send').disabled=!select.value||busy}
+ displayQuestion()
  document.querySelector('.replay label').textContent=t('Consulta grabada','Recorded question')
- document.querySelector('.replay p').textContent=t('Respuestas grabadas de Qwen. La aprobación y la automatización se simulan con un registro local.','Recorded Qwen answers. Approval and automation are simulated using a local record.')
- document.querySelector('.online').textContent=t('Demo grabada','Recorded demo')
- $('info').textContent=t('Sin conexión · SQLite de demostración','Offline · Demo SQLite database')
- $('chat').querySelector('.pulse')?.replaceChildren(t('Procesando…','Processing…'))
- $('chat').querySelector('.more')?.remove()
+ $('total').textContent=questions.length+t(' en español',' in English')
+ $('recording-note').textContent=t('Respuestas grabadas de Qwen. La aprobación y la automatización se simulan con un registro local.','Recorded Qwen answers. Approval and automation are simulated using a local record.')
 }
 api('/api/info').then(x=>{
  info=x

@@ -2,7 +2,7 @@
 
 Asistente de TI en español e inglés para **Lume Systems**, una empresa ficticia. Consulta políticas, abre un borrador de incidencia y comprueba qué versión se confirmó. El laboratorio no bloquea equipos, envía mensajes ni registra incidencias fuera de la máquina.
 
-![Borrador de incidencia con evidencia documental](evidence/proposal.png)
+![Borrador de incidencia con evidencia documental en la demo](evidence/replay-proposal.png)
 
 ## Empezar en Windows 11
 
@@ -188,8 +188,8 @@ stack. The demo presents recorded answers in English and Spanish, with document
 citations, incident triage and simulated approval and automation. Full mode
 uses your local Docker and Ollama installations.
 
-When a validated Windows release is available, download its installer or
-portable ZIP from [GitHub Releases](https://github.com/CarlosCarballido/agentops-lab/releases)
+Download the Windows installer or portable ZIP from the
+[latest GitHub release](https://github.com/CarlosCarballido/agentops-lab/releases/latest)
 and verify the SHA-256 checksum. Launch AgentOps Lab and select a mode. See the
 [installation guide](installer/INSTALL.md) for requirements, troubleshooting and
 data locations.

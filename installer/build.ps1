@@ -24,16 +24,16 @@ try {
     $blocked = Get-ChildItem $bundle -Recurse -File -Force |
         Where-Object { $_.Name -match '^(\.env|\.git)|\.(sqlite[\w-]*|db|log|gguf|safetensors|pem|pfx)$' }
     if ($blocked) { throw 'Unexpected sensitive file types in the application bundle' }
-    $smoke = Start-Process -FilePath (Join-Path $bundle 'AgentOps-Lab.exe') -ArgumentList '--self-test' -PassThru -Wait
+    $smoke = Start-Process -FilePath (Join-Path $bundle 'AgentOps-Lab.exe') -ArgumentList '--self-test' -PassThru -Wait -WindowStyle Hidden
     if ($smoke.ExitCode -ne 0) { throw "Packaged desktop smoke test failed ($($smoke.ExitCode))" }
 
-    $files = @('AgentOps-Lab-Portable-v1.0.0.zip')
-    & $Python -c "import shutil; shutil.make_archive('dist/AgentOps-Lab-Portable-v1.0.0', 'zip', 'dist', 'AgentOps-Lab')"
+    $files = @('AgentOps-Lab-Portable-v1.1.0.zip')
+    & $Python -c "import shutil; shutil.make_archive('dist/AgentOps-Lab-Portable-v1.1.0', 'zip', 'dist', 'AgentOps-Lab')"
     Assert-Exit 'Portable ZIP'
     if (-not $SkipInstaller) {
         & $Iscc installer/agentops-lab.iss
         Assert-Exit 'Inno Setup'
-        $files += 'AgentOps-Lab-Setup-v1.0.0.exe'
+        $files += 'AgentOps-Lab-Setup-v1.1.0.exe'
     }
     $files | ForEach-Object {
         $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path dist $_)).Hash.ToLowerInvariant()

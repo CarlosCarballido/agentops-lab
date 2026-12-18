@@ -4,7 +4,7 @@ Use Windows 10 version 1809 or later, or Windows 11, on a 64-bit PC with Microso
 
 ## Install
 
-1. Download the installer and SHA256SUMS.txt from the same GitHub Release. Run `Get-FileHash .\AgentOps-Lab-Setup-v1.0.0.exe -Algorithm SHA256` in PowerShell and match the hexadecimal digest before running the installer.
+1. Download the installer and SHA256SUMS.txt from the same GitHub Release. Run `Get-FileHash .\AgentOps-Lab-Setup-v1.1.0.exe -Algorithm SHA256` in PowerShell and match the hexadecimal digest before running the installer.
 2. Select your language, installation folder and components. Demo mode is included. Select Full mode if you intend to use Docker and Ollama. The installer uses your Windows account and offers Start menu and desktop shortcuts.
 3. If prompted for WebView2, install Microsoft's Evergreen Runtime, then reopen Setup. The installer is unsigned and Windows SmartScreen may show a publisher warning.
 4. Launch AgentOps Lab and select a mode. For the portable edition, extract the complete ZIP first and run AgentOps-Lab.exe inside the extracted folder.

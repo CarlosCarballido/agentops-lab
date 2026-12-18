@@ -175,6 +175,13 @@ def self_test():
                 info = json.load(response)
             if info["workflow"] != "local" or {row["lang"] for row in info["recordings"]} != {"es", "en"}:
                 raise RuntimeError("The package does not contain both sets of recordings")
+            if not info.get("policies"):
+                raise RuntimeError("Missing policy index in the packaged demo")
+            for path, marker in (("/", b'id="send"'), ("/app.js", b"info.policies"),
+                                 ("/style.css", b".reference")):
+                with urlopen(url + path, timeout=5) as response:
+                    if marker not in response.read():
+                        raise RuntimeError(f"Missing desktop UI in {path}")
             import webview
             from webview.platforms import edgechromium
         finally:

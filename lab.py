@@ -225,8 +225,11 @@ def api(path,data=None):
         require(source,404,"unknown")
         return source
     if path=="/api/info" and data is None:
+        policies = {p["doc"]: dict(doc=p["doc"], title=p["title"], version=p["version"])
+                    for p in rag.ACTIVE.values()}
         return dict(model=rag.MODEL,index="Qdrant" if rag.QDRANT else "Qwen · cosine",
                     workflow="n8n" if HOOK else "local",corpus=rag.DIGEST,
+                    policies=list(policies.values()),
                     recordings=REPLAY.questions() if REPLAY else None)
     if path=="/api/ask" and data is not None:
         return ask(data)
