@@ -27,13 +27,16 @@ try {
     $smoke = Start-Process -FilePath (Join-Path $bundle 'AgentOps-Lab.exe') -ArgumentList '--self-test' -PassThru -Wait -WindowStyle Hidden
     if ($smoke.ExitCode -ne 0) { throw "Packaged desktop smoke test failed ($($smoke.ExitCode))" }
 
-    $files = @('AgentOps-Lab-Portable-v1.1.0.zip')
-    & $Python -c "import shutil; shutil.make_archive('dist/AgentOps-Lab-Portable-v1.1.0', 'zip', 'dist', 'AgentOps-Lab')"
+    $version = [regex]::Match((Get-Content installer/agentops-lab.iss -Raw), '(?m)^#define AppVersion "([0-9.]+)"').Groups[1].Value
+    if (!$version) { throw 'Installer version missing' }
+    $portable = "AgentOps-Lab-Portable-v$version"
+    $files = @("$portable.zip")
+    & $Python -c "import shutil; shutil.make_archive('dist/$portable', 'zip', 'dist', 'AgentOps-Lab')"
     Assert-Exit 'Portable ZIP'
     if (-not $SkipInstaller) {
         & $Iscc installer/agentops-lab.iss
         Assert-Exit 'Inno Setup'
-        $files += 'AgentOps-Lab-Setup-v1.1.0.exe'
+        $files += "AgentOps-Lab-Setup-v$version.exe"
     }
     $files | ForEach-Object {
         $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path dist $_)).Hash.ToLowerInvariant()

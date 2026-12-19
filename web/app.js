@@ -16,7 +16,7 @@ const label=k=>({
  summary:t('Resumen','Summary'),scope:t('Alcance','Scope'),effect:t('Impacto','Impact'),category:t('Categoría','Category'),
  asset:t('Etiqueta de inventario','Asset tag'),place:t('Lugar del incidente','Incident location'),individual:t('Una persona','One person'),
  group:t('Grupo','Group'),organization:t('Toda la empresa','Company-wide'),blocked:t('Bloqueo','Blocked'),degraded:t('Servicio parcial','Degraded'),
- minor:t('Menor','Minor'),retrieval:t('Recuperación','Retrieval'),triage:t('Triaje','Triage'),retry:t('Reintento','Retry'),ack:t('Respuesta recibida','Acknowledged'),
+ minor:t('Menor','Minor'),retrieval:t('Políticas consultadas','Policies retrieved'),triage:t('Triaje','Triage'),retry:t('Reintento','Retry'),ack:t('Respuesta recibida','Acknowledged'),
  pending:t('Sin respuesta del flujo','Workflow unavailable'),inference:t('No se pudo validar la respuesta. Comprueba Ollama y el índice.','Response unavailable. Check Ollama and the index.'),
  secret:t('Retira las credenciales del mensaje.','Remove credentials from your message.'),stale:t('La versión ha cambiado. Recarga para revisarla.','Version changed. Reload to review.'),
  unacknowledged:t('Registrada sin acuse válido del flujo','Registered without a valid workflow acknowledgement'),
@@ -81,16 +81,17 @@ function draft(){
  let out='<article class="'+s+'"><div class="row"><h3>'+(s==='registered'?icon('check'):'')+label(s)+'</h3><code>v'+run.version+'</code></div>'
  if(s==='cancelled')return out+'<p>'+t('No se creó ninguna incidencia.','No ticket was created.')+'</p></article>'
  if(s==='missing'||editing){
-  out+='<p>'+(s==='missing'?t('Completa los campos pendientes','Fill in the missing fields')+' · '+d.missing.map(label).join(' · '):t('Revisa los datos antes de confirmar','Check the details before confirming'))+'</p><form id="details">'
+  out+='<p class="form-help">'+(s==='missing'?t('Completa los datos para calcular la prioridad y asignar el equipo','Complete the details to determine priority and routing'):t('Revisa los datos antes de confirmar','Check the details before confirming'))+'</p><form id="details">'
   for(const k of keys){
    const attrs=' name="'+k+'" id="'+k+'" required '
-   out+='<label>'+label(k)+(choices[k]?'<select '+attrs+'>'+choices[k].map(a=>'<option value="'+a+'" '+(f[k]===a?'selected':'')+'>'+(a?label(a):'—')+'</option>').join('')+'</select>':'<input '+attrs+' maxlength="130" '+(k==='asset'?'pattern="[A-Za-z]{2,6}-[0-9]{2,8}" placeholder="LM-204"':k==='place'?'placeholder="Santiago"':'')+' value="'+h(f[k])+'">')+'</label>'
+   const missing=d.missing.includes(k)?'<small>'+t('Pendiente','Missing')+'</small>':''
+   out+='<label>'+label(k)+missing+(choices[k]?'<select '+attrs+'>'+choices[k].map(a=>'<option value="'+a+'" '+(f[k]===a?'selected':'')+'>'+(a?label(a):'—')+'</option>').join('')+'</select>':'<input '+attrs+' maxlength="130" '+(k==='asset'?'pattern="[A-Za-z]{2,6}-[0-9]{2,8}" placeholder="LM-204"':k==='place'?'placeholder="Santiago"':'')+' value="'+h(f[k])+'">')+'</label>'
   }
   out+='</form><div class="actions"><button id="review" form="details" class="primary">'+t('Revisar propuesta','Review proposal')+'</button>'
  }else{
   if(run.ticket)out+='<h2 class="ticket">'+h(run.ticket)+'</h2>'
   out+='<p>'+h(f.summary)+'</p><dl>'+keys.slice(1).map(k=>'<dt>'+label(k)+'</dt><dd>'+h(choices[k]?label(f[k]):f[k])+'</dd>').join('')+'</dl>'
-  out+='<div class="decision"><span>'+t('Prioridad','Priority')+'</span><strong class="priority '+h(d.priority)+'">'+h(d.priority)+'</strong><strong>'+label(d.team)+'</strong></div>'
+  out+='<div class="decision"><span>'+t('Prioridad','Priority')+'</span><strong class="priority '+h(d.priority)+'">'+h(d.priority)+'</strong><span>'+t('Equipo','Team')+'</span><strong>'+label(d.team)+'</strong></div>'
   out+='<p class="reason">'+h(d.rule)+' · '+(d.rule==='SEC-02'?t('Seguridad debe intervenir de inmediato si un equipo se pierde o es robado','Security must act immediately if a device is lost or stolen'):d.rule==='SEC-01'?t('Seguridad exige como mínimo P2','Security requires at least P2'):label(f.scope)+' × '+label(f.effect))+'</p>'
   out+='<div class="actions">'
   if(s==='draft')out+=btn('confirm',t('Confirmar','Confirm')+' v'+run.version,'primary')+btn('edit',t('Editar','Edit'))
@@ -107,7 +108,7 @@ function sources(){
   const policies=info.policies||[]
   const title=run?t('Sin fuentes citadas','No sources cited'):t('Políticas disponibles','Available policies')
   const description=run?t('Esta respuesta no incluye referencias a las políticas de Lume','This answer has no references to Lume policies'):
-   t('Al hacer una consulta, verás aquí los fragmentos citados en la respuesta','Ask a question to see the passages cited in the answer')
+   t('Aquí verás los fragmentos que cita el asistente','The passages cited in your answer will appear here')
   return `<div class="empty"><h3>${title}</h3><p>${description}</p>
    ${run?'':'<ul>'+policies.map(p=>`<li>${icon('file')}<span>${titleOf(p)}<code>${h(p.doc)} · v${h(p.version)}</code></span></li>`).join('')+'</ul>'}</div>`
  }
@@ -126,8 +127,9 @@ function activity(){
   <button>${t('Consultar','Look up')}</button></form>`
  if(!run)return lookup+'<p class="note">'+t('Introduce el ID de una incidencia registrada para consultar su historial','Enter a registered ticket ID to view its history')+'</p>'
  const events=run.events.map(e=>{
-  const details=[e.rule,e.priority,e.ticket,e.execution,e.retrieved?.join(', ')].filter(Boolean).join(' · ')
-  return `<li class="event"><div class="row"><strong>${label(e.event)}</strong><code>v${e.version}</code></div>
+  const stage=e.event==='triage' && Array.isArray(e.missing) ? (e.missing.length?'missing':'draft') : e.event
+  const details=[e.missing?.map(label).join(', '),e.rule,e.priority,e.team&&label(e.team),e.ticket,e.execution,e.retrieved?.join(', ')].filter(Boolean).join(' · ')
+  return `<li class="event"><div class="row"><strong>${label(stage)}</strong><code>v${e.version}</code></div>
    <small>${h(e.time.slice(11,19))} UTC</small>${details?'<code>'+h(details)+'</code>':''}</li>`
  }).join('')
  return lookup+`<div class="run-id">${t('Ejecución','Run')}<code>${h(run.id)}</code></div><ol>${events}</ol>`
@@ -168,7 +170,7 @@ function welcome(){
  const suggestions=[t('¿Cómo conecto la VPN?','How do I connect to the VPN?'),t('¿Cuánto dura el préstamo de un portátil?','How long is a replacement laptop loan?'),t('¿Qué cubre el seguro dental?','What does dental insurance cover?')]
  return `<div class="welcome">
    <h2>${t('Consulta las políticas de Lume','Explore Lume policies')}</h2>
-   <p>${t('Revisa las fuentes de la respuesta y prepara una incidencia de TI si necesitas ayuda','Review the sources behind the answer and prepare an IT ticket if you need help')}</p>
+   <p>${t('Comprueba la respuesta en la política citada y revisa la incidencia antes de registrarla','Check the answer against the cited policy and review your ticket before submitting it')}</p>
    <button id="demo" class="example">
     <span><small>${icon('laptop')}${t('Ejemplo guiado','Guided example')}</small>${h(example())}</span>
     ${icon('right')}
@@ -198,9 +200,9 @@ function render(){
  $('q').setAttribute('aria-label',$('q').placeholder)
  $('send').innerHTML=icon('up')
  $('send').setAttribute('aria-label',t('Enviar consulta','Send question'))
- $('hint').textContent=t('Entorno de prueba · Usa solo datos ficticios','Test environment · Use fictional data only')
+ $('hint').textContent=t('Usa solo datos ficticios','Use fictional data only')
  document.querySelector('.online').textContent=info.recordings?t('Demo grabada','Recorded demo'):'Local'
- $('info').textContent=info.recordings?t('Sin conexión · SQLite de demostración','Offline · Demo SQLite database'):
+ $('info').textContent=info.recordings?'':
   [info.model,info.index,info.workflow==='local'?t('Registro local · sin n8n','Local registration · no n8n'):'n8n'].join('  /  ')
  const body=run?conversation():busy?'':welcome()
  const status=run||info.recordings?t('Procesando…','Processing…'):t('Buscando fuentes con Qwen… La primera consulta puede tardar un minuto.','Searching sources with Qwen… The first question may take a minute.')
@@ -246,9 +248,9 @@ function renderReplay(){
  const displayQuestion=()=>$('full-question').textContent=select.value||placeholder.text
  select.onchange=()=>{displayQuestion();$('send').disabled=!select.value||busy}
  displayQuestion()
- document.querySelector('.replay label').textContent=t('Consulta grabada','Recorded question')
+ document.querySelector('.replay label').textContent=t('Consultas grabadas','Recorded questions')
  $('total').textContent=questions.length+t(' en español',' in English')
- $('recording-note').textContent=t('Respuestas grabadas de Qwen. La aprobación y la automatización se simulan con un registro local.','Recorded Qwen answers. Approval and automation are simulated using a local record.')
+ $('recording-note').textContent=t('Demo sin conexión con respuestas grabadas de Qwen. El registro se simula en SQLite local.','Offline demo with recorded Qwen answers. Registration is simulated in a local SQLite database.')
 }
 api('/api/info').then(x=>{
  info=x

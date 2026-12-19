@@ -74,7 +74,6 @@ header .shell { min-height: 64px; gap: 20px }
 .brand svg, .brand b { color: #63e0c3 }
 .company { font-size: 14px; padding-left: 20px; border-left: 1px solid #49556a; color: #d8dfe9 }
 .online { margin-left: auto; display: flex; align-items: center; gap: 8px; color: #e0e6ef }
-.online::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #63e0c3 }
 #lang { min-height: 36px; padding: 4px 12px; color: white; background: transparent; border-color: #546178 }
 #lang:enabled:hover { background: #2c3b54 }
 #lang:focus-visible { outline-color: white }
@@ -83,6 +82,7 @@ header .shell { min-height: 64px; gap: 20px }
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(328px, 1fr);
   gap: 20px;
+  align-items: start;
 }
 section, aside, dialog {
   background: white;
@@ -92,16 +92,21 @@ section, aside, dialog {
   overflow-wrap: anywhere;
   box-shadow: 0 1px 2px #17263d08;
 }
-section { display: flex; flex-direction: column; min-height: clamp(504px, 100svh - 224px, 568px); padding: 32px 32px 20px }
-#chat { flex: 1; margin-bottom: 24px }
+section { display: flex; flex-direction: column; padding: 28px 32px 24px }
+#chat { margin-bottom: 24px }
 #chat [tabindex] { scroll-margin-block: 24px }
+main { padding-bottom: 32px }
 footer { margin: 16px 0 24px; white-space: pre-wrap }
+footer:empty { display: none }
 
 /* First question */
-#chat:has(.welcome) { display: flex; flex-direction: column }
-.welcome { width: 100%; margin-block: auto; padding-block: 12px }
-.welcome h2 { font-size: 32px; line-height: 40px; font-weight: 500 }
-.welcome p { color: var(--secondary); max-width: 480px; margin: 8px 0 28px; text-wrap: pretty }
+.welcome { padding-top: 4px }
+@media (min-width: 801px) {
+  .grid:has(.welcome) aside:has(.empty) { align-self: stretch }
+  .empty li { min-height: 84px }
+}
+.welcome h2 { font-size: 28px; line-height: 36px; font-weight: 500 }
+.welcome p { color: var(--secondary); max-width: 52ch; margin: 8px 0 24px; text-wrap: pretty }
 .example {
   width: 100%;
   justify-content: space-between;
@@ -131,12 +136,12 @@ footer { margin: 16px 0 24px; white-space: pre-wrap }
 #composer .row, #recording-note { grid-column: 1 / -1 }
 #send { min-height: 44px; padding: 0 }
 #send:disabled { background: var(--line); color: var(--secondary); cursor: default; opacity: 1; transition: none }
-#hint { margin-top: 12px; text-align: center }
+#hint { margin-top: 8px; color: var(--secondary) }
 .picker { position: relative; gap: 12px }
 .picker svg, .picker:has(:invalid) { color: var(--muted) }
 /* Keep native keyboard and touch selection while allowing the selected question to wrap. */
 #scenario { position: absolute; inset: 0; height: 100%; min-height: 0; opacity: 0; cursor: pointer; color: var(--ink) }
-#recording-note { color: var(--secondary) }
+#recording-note { color: var(--muted) }
 
 /* Conversation and proposal */
 .question {
@@ -148,40 +153,43 @@ footer { margin: 16px 0 24px; white-space: pre-wrap }
   border-radius: 16px 16px 4px 16px;
 }
 .agent, .status { color: var(--accent); font-weight: 600 }
-.agent + p { margin: 8px 0 16px }
+.agent + p { margin: 4px 0 12px; max-width: 68ch }
 .citations { margin-bottom: 20px }
-.cite { min-height: 36px; padding: 4px 12px 4px 8px; font-size: 13px; font-weight: 500; color: var(--secondary) }
+.cite { min-height: 36px; padding: 4px 12px 4px 4px; font: 14px/20px Consolas, monospace; color: var(--secondary) }
 .reference {
   display: inline-grid;
   place-items: center;
   width: 24px;
   height: 24px;
   flex: none;
-  background: var(--mint);
-  color: var(--deep);
+  background: var(--accent);
+  color: white;
   font-size: 14px;
   font-weight: 600;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 .status, [role=alert] { margin-top: 16px }
 [role=alert] { color: var(--error) }
 article { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--soft) }
 article p { margin-top: 12px }
+.form-help { margin-top: 4px; font-size: 14px; color: var(--secondary) }
 article .row code { flex: none }
 #details { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
 #details label:has(#summary), #details label:has(#category) { grid-column: 1 / -1 }
 #details input, #details select { display: block; margin-top: 8px; font-size: 16px; font-weight: 400 }
-dl { display: grid; grid-template-columns: 2fr 3fr; gap: 8px 16px; font-size: 14px; line-height: 20px; margin: 16px 0 }
+#details small { display: inline-block; margin-left: 8px; font-weight: 400 }
+#details label:has(input:valid,select:valid) small { display: none }
+dl { display: grid; grid-template-columns: fit-content(62%) minmax(0,1fr); gap: 8px 24px; font-size: 14px; line-height: 20px; margin: 16px 0 }
 dt, .reason, .note, .empty p { color: var(--secondary) }
 dd { font-weight: 500 }
 .decision { padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap }
 .decision span { color: var(--secondary); font-size: 14px }
-.decision strong + strong { border-left: 1px solid var(--control); margin-left: 4px; padding-left: 12px }
+.decision strong + span { border-left: 1px solid var(--control); margin-left: 8px; padding-left: 16px }
 .priority { border-radius: 6px; padding: 4px 8px; background: #e7ecf2; font-size: 16px; line-height: 20px }
 .P1 { color: var(--error); background: #fce8e7 }
 .P2 { color: #87450e; background: #ffecd2 }
 .reason, .note, .empty p, .run-id { font-size: 14px; line-height: 20px; margin-top: 8px }
-.actions:not(:empty) { margin-top: 20px }
+.actions:not(:empty) { margin-top: 16px }
 .registered h3 { color: var(--accent) }
 .confirmed h3 { color: #87450e }
 .ticket { margin-top: 16px; user-select: all }
@@ -190,18 +198,19 @@ dd { font-weight: 500 }
 nav { display: flex; padding: 0 12px; border-bottom: 1px solid var(--line) }
 nav button {
   flex: 1;
-  min-height: 56px;
+  min-height: 52px;
   padding-inline: 8px;
   color: var(--secondary);
   border: 0;
-  border-radius: 0;
+  border-radius: 8px 8px 0 0;
 }
 nav button:focus-visible { outline-offset: -4px }
 nav button[aria-pressed=true] { color: var(--accent); box-shadow: inset 0 -2px currentColor }
 .count { font-weight: 400; color: inherit }
 #panel { padding: 24px }
-.empty ul { margin-top: 20px }
-.empty li { gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500 }
+.empty ul { margin-top: 16px }
+.empty li { gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500 }
+.empty li:last-child { padding-bottom: 0 }
 .empty svg { color: var(--muted) }
 .empty code, .event code, .run-id code { display: block; font-weight: 400; margin-top: 4px }
 .source h3 { margin-top: 12px }
@@ -226,14 +235,12 @@ body:has(dialog[open]) { overflow: hidden }
 .pages article { background: white; font-size: 15px }
 .pages article + article { margin-top: 12px }
 .pages .focus { border-color: #80bcae; background: var(--mint) }
-.focus .reference { color: white; background: var(--accent) }
 .focus code { color: var(--deep) }
 
 @media (max-width: 1040px) {
   .shell { width: calc(100% - 40px) }
   section { padding: 24px }
   #panel { padding: 20px }
-  .welcome h2 { font-size: 28px; line-height: 36px }
 }
 @media (max-width: 800px) {
   .shell { width: calc(100% - 32px) }
@@ -243,8 +250,8 @@ body:has(dialog[open]) { overflow: hidden }
   .top { margin: 16px 0 }
   h1 { font-size: 22px; line-height: 28px }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 16px }
-  section { min-height: 0; padding: 20px }
-  .welcome { padding: 4px 0 }
+  section { padding: 20px }
+  .welcome { padding: 0 }
   .welcome p { margin-bottom: 20px }
   .example { padding: 16px }
   button, .cite { min-height: 44px; padding-inline: 12px }
@@ -259,7 +266,11 @@ body:has(dialog[open]) { overflow: hidden }
   #details { grid-template-columns: minmax(0, 1fr) }
   #chat { margin-bottom: 20px }
   #composer { gap: 8px; padding-top: 20px }
-  #hint { text-align: left }
+  dl { gap: 8px 12px }
+  dd { text-align: right }
+  .decision { display: grid; grid-template-columns: 1fr auto }
+  .decision strong { justify-self: end; text-align: right }
+  .decision strong + span { border: 0; margin: 0; padding: 0 }
   .actions button { padding-inline: 8px }
   .online { font-size: 12px }
   .ticket { font-size: 20px }
